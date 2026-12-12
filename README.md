@@ -47,6 +47,12 @@ L’API était déjà présente avec **le même moteur et la même partie que l�
 
 Résultats du **12 décembre 2026** : **25 tests du moteur réussis**, suite navigateur locale réussie et **25 scénarios en ligne réussis**, avec Chrome **158.0.8127.109** sur Windows. T01–T09, erreurs et priorités, copies, promesses, même état entre écran et API, victoire au dixième essai, défaite et redémarrages sont vérifiés. [Bilan de conformité, plan réalisé, preuves avant/après et limites](docs/api-audit-2026-12-12.md) ; [rapport distant détaillé](docs/api-audit-2026-12-12-pages.json).
 
+### Essai manuel en simulation mobile du 12 décembre 2026
+
+L’auteur du projet a testé le jeu publié dans le navigateur **Ecosia**, avec les formats simulés **« Samsung Galaxy 55 »** (nom communiqué), **iPhone SE** et **iPad mini**. Parcours effectué : sélectionner quatre couleurs, puis valider la proposition.
+
+**Attendu :** boutons utilisables, indices lisibles et proposition consultable dans l’historique. **Observé et rapporté par l’auteur :** les boutons, les indices et l’historique fonctionnent correctement dans les trois formats ; aucun problème constaté. Il s’agit d’un test manuel par simulation dans le navigateur, et non d’un essai sur ces appareils physiques. La version d’Ecosia et les dimensions exactes des profils ne sont pas précisées dans ce relevé.
+
 ### Vérification initiale sur GitHub Pages du 20 novembre 2026
 
 Le **20 novembre 2026**, **24 scénarios automatisés réussis, aucun échec**, sur [le site publié](https://blackcat98simo.github.io/code-secret/), avec Chrome **157.0.8103.79** sur Windows, piloté par Playwright dans un contexte neuf, sans cache préalable et avec les service workers bloqués. Version **0.2.0**, publication correspondant au [commit 5513df4](https://github.com/BlackCat98Simo/code-secret/commit/5513df463a1fddce4b487c6df2ecb7029119d561) ; les quatre fichiers du jeu sont identiques à ceux du tag `jalon-1`.
@@ -78,7 +84,7 @@ Correction documentée : pour le secret rouge–rouge–bleu–vert et quatre ro
 
 ## Limites, questions ouvertes et reprise
 
-Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les largeurs mobiles sont simulées : téléphone réel, lecteur d’écran et relecture par un camarade restent à vérifier. Aucune sauvegarde de partie ni installation PWA (application web installable) n’est fournie.
+Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les contrôles automatisés des largeurs mobiles sont complétés par l’essai manuel en simulation dans Ecosia décrit ci-dessus. Téléphone réel, lecteur d’écran et relecture par un camarade restent à vérifier. Aucune sauvegarde de partie ni installation PWA (application web installable) n’est fournie.
 
 Questions ouvertes : l’interface reste-t-elle confortable sur un vrai téléphone ? L’API passera-t-elle l’outil enseignant sur la version publiée ? Pour J2 : compléter ces deux vérifications et recueillir le retour d’un camarade. La prise en compte d’AGENTS.md devra être contrôlée dans une nouvelle tâche ; sa seule présence ne garantit pas le résultat.
 
