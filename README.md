@@ -85,6 +85,8 @@ L’installation et l’utilisation sur un **Samsung Galaxy physique** sont rapp
 
 **Vérifications locales de la version 0.4.0 :** suite interface/API réussie, sélection tactile simulée, correction d’une position, saisie incomplète refusée sans essai, victoire et historique concordants. Les pixels jaunes et orange restent identiques en thème clair, sombre et avec l’assombrissement automatique de Chrome. Aucun débordement à 320/375/390/720 px. [Rapport couleur et ergonomie](docs/colors-local-2026-12-12.json).
 
+**Sur GitHub Pages**, la version du [commit 254c448](https://github.com/BlackCat98Simo/code-secret/commit/254c44815b0abc470e88cc07074fc5f3f5136659) a réussi les **25 scénarios jeu/API**, les **8 contrôles couleur/ergonomie** et les **5 contrôles PWA**. Les 12 ressources correspondent au manifeste, sans erreur JavaScript ni requête échouée. [Rapports et procédure](docs/colors-2026-12-12.md#contrôle-de-la-version-publiée).
+
 La déformation des couleurs signalée sur Samsung n’a pas été reproduite dans Chrome avant correction. **Le résultat en mode nuit sur le Samsung reste à reconfirmer par l’auteur** : la simulation Chrome ne reproduit pas tous les filtres d’un navigateur ou le confort visuel de l’écran. [Attendus, preuves avant/après et procédure](docs/colors-2026-12-12.md).
 
 ![Sélecteur visuel et historique à 375 px, version 0.4.0](docs/images/colors-after-375.png)

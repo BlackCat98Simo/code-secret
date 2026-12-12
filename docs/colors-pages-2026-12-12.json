@@ -1,0 +1,104 @@
+{
+  "codeVersion": "0.4.0",
+  "checks": [
+    {
+      "id": "touch",
+      "status": "passed",
+      "observed": "Six boutons ≥ 44 px, remplissage automatique, correction de position, refus incomplet sans essai, victoire 4/0 et historique concordant"
+    },
+    {
+      "id": "light-jaune",
+      "status": "passed",
+      "expected": [
+        237,
+        204,
+        81
+      ],
+      "observed": [
+        237,
+        204,
+        81
+      ]
+    },
+    {
+      "id": "light-orange",
+      "status": "passed",
+      "expected": [
+        242,
+        155,
+        56
+      ],
+      "observed": [
+        242,
+        155,
+        56
+      ]
+    },
+    {
+      "id": "dark-jaune",
+      "status": "passed",
+      "expected": [
+        237,
+        204,
+        81
+      ],
+      "observed": [
+        237,
+        204,
+        81
+      ]
+    },
+    {
+      "id": "dark-orange",
+      "status": "passed",
+      "expected": [
+        242,
+        155,
+        56
+      ],
+      "observed": [
+        242,
+        155,
+        56
+      ]
+    },
+    {
+      "id": "auto-dark-jaune",
+      "status": "passed",
+      "expected": [
+        237,
+        204,
+        81
+      ],
+      "observed": [
+        237,
+        204,
+        81
+      ]
+    },
+    {
+      "id": "auto-dark-orange",
+      "status": "passed",
+      "expected": [
+        242,
+        155,
+        56
+      ],
+      "observed": [
+        242,
+        155,
+        56
+      ]
+    },
+    {
+      "id": "mobile",
+      "status": "passed",
+      "observed": "Aucun débordement à 320/375/390/720 px ; aucune erreur JavaScript"
+    }
+  ],
+  "limitations": [
+    "Simulation Chrome ; mode nuit Samsung et filtre de confort visuel à reconfirmer sur le téléphone"
+  ],
+  "browser": "158.0.8127.109",
+  "status": "passed"
+}

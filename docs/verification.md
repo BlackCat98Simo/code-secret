@@ -81,3 +81,5 @@ Les nouveaux essais sur téléphone et le retour du camarade sont rapportés dan
 ## Palette visuelle et couleurs en mode nuit
 
 Version 0.4.0 : [attendus, avant/après, commandes et limites](colors-2026-12-12.md). Les anciens résultats et captures ci-dessus concernent leurs versions historiques.
+
+Le site publié au commit `254c448` a réussi 25 scénarios jeu/API, 8 contrôles couleur/ergonomie et 5 contrôles PWA. La suite navigateur locale et 6 contrôles PWA locaux ont également réussi. Le moteur reste inchangé. Le résultat de la correction sur le Samsung physique reste à confirmer.

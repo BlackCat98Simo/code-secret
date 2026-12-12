@@ -1,15 +1,15 @@
 {
-  "commit": "3cfdd703e2e682bb72db2b62f22b913af12a57d5",
-  "codeVersion": "0.3.0",
+  "commit": "254c44815b0abc470e88cc07074fc5f3f5136659",
+  "codeVersion": "0.4.0",
   "tagCommit": "ccd7755bce00a63ef0d1829450cef511c5d2d84d",
   "assets": [
     {
       "path": "index.html",
-      "sha": "6c3049f58f241e76a29c2919fc8bb80d713813a5"
+      "sha": "42ff8516eda451da9bbee73387062748196aa794"
     },
     {
       "path": "style.css",
-      "sha": "3034c551a9a2739beba71f697f755a83e1ef1bc1"
+      "sha": "86e71b3b96498ce03378521d872319c1e870e402"
     },
     {
       "path": "game.js",
@@ -17,7 +17,7 @@
     },
     {
       "path": "app.js",
-      "sha": "1cc1f41966feb61e288cacb0e625620ac34d105e"
+      "sha": "bd7f5a11c2fd0c006c580d2ee4cbc5516b8f1bb3"
     },
     {
       "path": "pwa.js",
@@ -25,7 +25,7 @@
     },
     {
       "path": "sw.js",
-      "sha": "0642db97d70ba103c113c6082bcea0db8152cbdd"
+      "sha": "6b1af462372936a68d0c5262938474eb0987ddd1"
     },
     {
       "path": "manifest.webmanifest",

@@ -51,7 +51,7 @@ Version testée : **0.3.0**, [commit 3cfdd703e2e682bb72db2b62f22b913af12a57d5](h
 | Régression du jeu/API | Règles et état de l’écran inchangés | 25 tests du moteur, suite navigateur locale et 25 scénarios publiés réussis |
 | Version réellement publiée | Toutes les ressources identiques au manifeste de vérification | 12/12 conformes au dépôt |
 
-Preuves : [6 scénarios PWA locaux](pwa-local-2026-12-12.json), [5 scénarios PWA sur le site publié](pwa-pages-2026-12-12.json), [25 scénarios jeu/API publiés](pwa-api-pages-2026-12-12.json), [manifeste de version](deployment-manifest.json). Les rapports antérieurs de novembre et du réaudit API restent conservés. Aucun message 404 pour l’icône ni erreur JavaScript n’a été observé dans cette nouvelle suite distante.
+Preuves : [6 scénarios PWA locaux](pwa-local-2026-12-12.json), [5 scénarios PWA sur le site publié](pwa-pages-2026-12-12.json), [25 scénarios jeu/API publiés](pwa-api-pages-2026-12-12.json), [manifeste de version 0.3.0](deployment-manifest-pwa-0.3.0.json). Les rapports antérieurs de novembre et du réaudit API restent conservés. Aucun message 404 pour l’icône ni erreur JavaScript n’a été observé dans cette nouvelle suite distante.
 
 Le QR est généré avec l’encodeur QR de ReportLab, avec marge blanche et contraste noir/blanc, à partir de l’URL publique exacte. Le décodeur natif n’est pas disponible dans le Chrome de test : le scan par une caméra de téléphone reste à effectuer, et n’est pas annoncé comme réussi.
 

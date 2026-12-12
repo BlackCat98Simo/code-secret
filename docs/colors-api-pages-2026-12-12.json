@@ -1,0 +1,257 @@
+{
+  "url": "https://blackcat98simo.github.io/code-secret/",
+  "startedAt": "2026-12-12T09:53:22.290Z",
+  "timezone": "Europe/Zurich",
+  "codeVersion": "0.4.0",
+  "repositoryCommit": "254c44815b0abc470e88cc07074fc5f3f5136659",
+  "tag": "jalon-1",
+  "tagCommit": "ccd7755bce00a63ef0d1829450cef511c5d2d84d",
+  "environment": {
+    "os": "win32",
+    "browser": "158.0.8127.109",
+    "runner": "Playwright",
+    "freshContext": true,
+    "serviceWorkers": "blocked"
+  },
+  "checks": [
+    {
+      "id": "P01-assets",
+      "expected": "HTTP 200 et contenu des ressources identique au manifeste du dépôt",
+      "observed": "12/12 ressources identiques au manifeste du dépôt",
+      "status": "passed"
+    },
+    {
+      "id": "P02-jeu-normal",
+      "expected": "Partie immédiate, API absente, trois couleurs refusées puis quatre acceptées",
+      "observed": "Partie immédiate, API absente, trois couleurs refusées puis quatre acceptées",
+      "status": "passed"
+    },
+    {
+      "id": "P03-clavier",
+      "expected": "Nouvelle partie, focus, quatre choix au clavier puis un essai par Entrée",
+      "observed": "Nouvelle partie, focus, quatre choix au clavier puis un essai par Entrée",
+      "status": "passed"
+    },
+    {
+      "id": "P04-mode-test",
+      "expected": "API 0.2, état initial exact et autres paramètres URL conservés",
+      "observed": "API 0.2, état initial exact et autres paramètres URL conservés",
+      "status": "passed"
+    },
+    {
+      "id": "P05-configuration",
+      "expected": "Configuration exacte, synchrone, JSON et copie indépendante",
+      "observed": "Configuration exacte, synchrone, JSON et copie indépendante",
+      "status": "passed"
+    },
+    {
+      "id": "T01",
+      "expected": "1 bien / 2 mal, un essai, écran et état cohérents",
+      "observed": "1 bien / 2 mal, un essai, écran et état cohérents",
+      "status": "passed"
+    },
+    {
+      "id": "T02",
+      "expected": "0 bien / 2 mal, un essai, écran et état cohérents",
+      "observed": "0 bien / 2 mal, un essai, écran et état cohérents",
+      "status": "passed"
+    },
+    {
+      "id": "T03",
+      "expected": "0 bien / 4 mal, un essai, écran et état cohérents",
+      "observed": "0 bien / 4 mal, un essai, écran et état cohérents",
+      "status": "passed"
+    },
+    {
+      "id": "T04",
+      "expected": "2 bien / 2 mal, un essai, écran et état cohérents",
+      "observed": "2 bien / 2 mal, un essai, écran et état cohérents",
+      "status": "passed"
+    },
+    {
+      "id": "T05",
+      "expected": "4 bien / 0 mal, un essai, écran et état cohérents",
+      "observed": "4 bien / 0 mal, un essai, écran et état cohérents",
+      "status": "passed"
+    },
+    {
+      "id": "T06",
+      "expected": "2 bien / 0 mal, un essai, écran et état cohérents",
+      "observed": "2 bien / 0 mal, un essai, écran et état cohérents",
+      "status": "passed"
+    },
+    {
+      "id": "T07",
+      "expected": "2 bien / 2 mal, un essai, écran et état cohérents",
+      "observed": "2 bien / 2 mal, un essai, écran et état cohérents",
+      "status": "passed"
+    },
+    {
+      "id": "T08",
+      "expected": "4 bien / 0 mal, un essai, écran et état cohérents",
+      "observed": "4 bien / 0 mal, un essai, écran et état cohérents",
+      "status": "passed"
+    },
+    {
+      "id": "T09",
+      "expected": "1 bien / 2 mal, un essai, écran et état cohérents",
+      "observed": "1 bien / 2 mal, un essai, écran et état cohérents",
+      "status": "passed"
+    },
+    {
+      "id": "P06-refus",
+      "expected": "Type avant longueur avant couleur ; refus atomiques et messages visibles",
+      "observed": "14 saisies invalides refusées, puis quatre violets acceptés",
+      "status": "passed"
+    },
+    {
+      "id": "P07-demarrage-invalide",
+      "expected": "Error codée rejetée, état complet et interface inchangés",
+      "observed": "12 démarrages invalides rejetés sans changer même lastError ni le secret en cours",
+      "status": "passed"
+    },
+    {
+      "id": "P08-copies-getters",
+      "expected": "Entrées et sorties indépendantes, getters synchrones sans effet sur écran et erreur",
+      "observed": "Entrées et sorties indépendantes, getters synchrones sans effet sur écran et erreur",
+      "status": "passed"
+    },
+    {
+      "id": "P09-ui-vers-api",
+      "expected": "Choix et validation par les contrôles visibles relus exactement par l’API",
+      "observed": "Choix et validation par les contrôles visibles relus exactement par l’API",
+      "status": "passed"
+    },
+    {
+      "id": "P10-cycle-won",
+      "expected": "Refus à 9 essais, victoire au dixième, blocage puis remise à zéro",
+      "observed": "Refus à 9 essais, victoire au dixième, blocage puis remise à zéro",
+      "status": "passed"
+    },
+    {
+      "id": "P10-cycle-lost",
+      "expected": "Défaite à 10 essais, blocage puis remise à zéro",
+      "observed": "Défaite à 10 essais, blocage puis remise à zéro",
+      "status": "passed"
+    },
+    {
+      "id": "P11-redemarrage-aleatoire",
+      "expected": "startGame(), undefined, {} et bouton réinitialisent les données et l’écran",
+      "observed": "startGame(), undefined, {} et bouton réinitialisent les données et l’écran",
+      "status": "passed"
+    },
+    {
+      "id": "P12-responsive",
+      "expected": "Historique de 10 essais lisible, aucun débordement à 320/390/720 px",
+      "observed": "Historique de 10 essais lisible, aucun débordement à 320/390/720 px",
+      "status": "passed"
+    },
+    {
+      "id": "P13-rechargement",
+      "expected": "Rechargement = not-started ; test=0 et absence du paramètre = API absente",
+      "observed": "Rechargement = not-started ; test=0 et absence du paramètre = API absente",
+      "status": "passed"
+    },
+    {
+      "id": "P15-tableaux-indexes",
+      "expected": "Les indices du tableau font foi même avec itérateur ou méthode some remplacés",
+      "observed": "Les indices du tableau font foi même avec itérateur ou méthode some remplacés",
+      "status": "passed"
+    },
+    {
+      "id": "P14-erreurs-techniques",
+      "expected": "Aucune erreur JavaScript ni requête réseau échouée ; ressources du jeu sans erreur HTTP",
+      "observed": "0 erreur JavaScript, 0 requête échouée, 0 erreur HTTP de ressource applicative ; 0 message(s) console pour favicon.ico uniquement",
+      "status": "passed"
+    }
+  ],
+  "assets": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "gitBlobSha": "42ff8516eda451da9bbee73387062748196aa794",
+      "expected": "42ff8516eda451da9bbee73387062748196aa794"
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "gitBlobSha": "86e71b3b96498ce03378521d872319c1e870e402",
+      "expected": "86e71b3b96498ce03378521d872319c1e870e402"
+    },
+    {
+      "path": "game.js",
+      "status": 200,
+      "gitBlobSha": "1d9fb2b5d252ed50645fa318915680c5a275f347",
+      "expected": "1d9fb2b5d252ed50645fa318915680c5a275f347"
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "gitBlobSha": "bd7f5a11c2fd0c006c580d2ee4cbc5516b8f1bb3",
+      "expected": "bd7f5a11c2fd0c006c580d2ee4cbc5516b8f1bb3"
+    },
+    {
+      "path": "pwa.js",
+      "status": 200,
+      "gitBlobSha": "2e4501db5a75ec998eb6ed242eecc68c525798ab",
+      "expected": "2e4501db5a75ec998eb6ed242eecc68c525798ab"
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "gitBlobSha": "6b1af462372936a68d0c5262938474eb0987ddd1",
+      "expected": "6b1af462372936a68d0c5262938474eb0987ddd1"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "gitBlobSha": "2202e2fdd8f11f94bf76cb58a119b767273cceab",
+      "expected": "2202e2fdd8f11f94bf76cb58a119b767273cceab"
+    },
+    {
+      "path": "icons/icon.svg",
+      "status": 200,
+      "gitBlobSha": "a2b86b50b46ef6160c74da376430858fe4e5e85e",
+      "expected": "a2b86b50b46ef6160c74da376430858fe4e5e85e"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "status": 200,
+      "gitBlobSha": "75ef33a0b8c48bc030ed6461d9e020d0c186e59a",
+      "expected": "75ef33a0b8c48bc030ed6461d9e020d0c186e59a"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "status": 200,
+      "gitBlobSha": "e1f0288f83da0fd02986f6ee52797f4a31bb930a",
+      "expected": "e1f0288f83da0fd02986f6ee52797f4a31bb930a"
+    },
+    {
+      "path": "icons/icon-maskable-512.png",
+      "status": 200,
+      "gitBlobSha": "e1f0288f83da0fd02986f6ee52797f4a31bb930a",
+      "expected": "e1f0288f83da0fd02986f6ee52797f4a31bb930a"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "status": 200,
+      "gitBlobSha": "e3b6090b99b024f1200818e685a65adf9d8737d6",
+      "expected": "e3b6090b99b024f1200818e685a65adf9d8737d6"
+    }
+  ],
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "consoleErrors": [],
+  "limitations": [
+    "Outil officiel enseignant non utilisé",
+    "Pas de téléphone physique ni de lecteur d’écran",
+    "Largeurs mobiles simulées, pas de validation tactile réelle"
+  ],
+  "status": "passed",
+  "finishedAt": "2026-12-12T09:53:39.269Z",
+  "summary": {
+    "passed": 25,
+    "failed": 0
+  }
+}
