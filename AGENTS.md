@@ -4,6 +4,7 @@
 
 - Lire [README.md](README.md), puis les fichiers concernés. Pour le moteur ou l’API, consulter aussi [docs/api.md](docs/api.md) et les références du cours citées dans le README. Signaler une source inaccessible et toute ambiguïté qui change le résultat attendu, sans inventer de règle.
 - Conserver l’organisation simple : `game.js` pour les règles, `app.js` pour l’interface et l’API, `index.html` et `style.css` pour la page. L’API doit commander la même instance que les boutons.
+- Pour un fichier précaché de la PWA, incrémenter la version de cache dans `sw.js` et vérifier hors-ligne, mise à jour et `?test=1` ; voir [docs/pwa.md](docs/pwa.md). Ne pas persister le secret ou la partie dans le cache.
 - Écrire l’interface et la documentation en français. Respecter les identifiants exacts du contrat API. Garder les chemins relatifs compatibles avec l’ouverture locale et un sous-dossier de site statique.
 
 ## Manière de travailler

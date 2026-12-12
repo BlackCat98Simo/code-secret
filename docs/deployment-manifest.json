@@ -1,22 +1,55 @@
 {
-  "commit": "ecfdbbb186e5aa11064e6973f6621983ae120fb2",
+  "commit": "3cfdd703e2e682bb72db2b62f22b913af12a57d5",
+  "codeVersion": "0.3.0",
   "tagCommit": "ccd7755bce00a63ef0d1829450cef511c5d2d84d",
   "assets": [
     {
-      "path": "app.js",
-      "sha": "1cc1f41966feb61e288cacb0e625620ac34d105e"
+      "path": "index.html",
+      "sha": "6c3049f58f241e76a29c2919fc8bb80d713813a5"
+    },
+    {
+      "path": "style.css",
+      "sha": "3034c551a9a2739beba71f697f755a83e1ef1bc1"
     },
     {
       "path": "game.js",
       "sha": "1d9fb2b5d252ed50645fa318915680c5a275f347"
     },
     {
-      "path": "index.html",
-      "sha": "b40d04e82c1fb6b0de07514f216068b52989b1bf"
+      "path": "app.js",
+      "sha": "1cc1f41966feb61e288cacb0e625620ac34d105e"
     },
     {
-      "path": "style.css",
-      "sha": "cd606613f8d5e4da01f845c78a1abad147153556"
+      "path": "pwa.js",
+      "sha": "2e4501db5a75ec998eb6ed242eecc68c525798ab"
+    },
+    {
+      "path": "sw.js",
+      "sha": "0642db97d70ba103c113c6082bcea0db8152cbdd"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha": "2202e2fdd8f11f94bf76cb58a119b767273cceab"
+    },
+    {
+      "path": "icons/icon.svg",
+      "sha": "a2b86b50b46ef6160c74da376430858fe4e5e85e"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "sha": "75ef33a0b8c48bc030ed6461d9e020d0c186e59a"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "sha": "e1f0288f83da0fd02986f6ee52797f4a31bb930a"
+    },
+    {
+      "path": "icons/icon-maskable-512.png",
+      "sha": "e1f0288f83da0fd02986f6ee52797f4a31bb930a"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "sha": "e3b6090b99b024f1200818e685a65adf9d8737d6"
     }
   ]
 }

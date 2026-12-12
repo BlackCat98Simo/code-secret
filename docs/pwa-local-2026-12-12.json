@@ -1,0 +1,76 @@
+{
+  "startedAt": "2026-12-12T09:19:27.592Z",
+  "codeVersion": "0.3.0",
+  "environment": "Windows / Chrome / Playwright, profil temporaire",
+  "checks": [
+    {
+      "id": "PWA01-manifeste",
+      "expected": "Manifeste valide, périmètre /code-secret/, démarrage sans test=1, icônes PNG 192/512",
+      "observed": "Manifeste et icônes conformes ; aucun critère d’installation en erreur dans Chrome",
+      "status": "passed"
+    },
+    {
+      "id": "PWA02-aide-mobile",
+      "expected": "Aide installation accessible à 375 px et statut hors ligne prêt",
+      "observed": "Aide accessible et statut prêt ; décodeur QR natif indisponible dans Chrome",
+      "status": "passed"
+    },
+    {
+      "id": "PWA03-fermer-rouvrir-hors-ligne",
+      "expected": "Après fermeture du navigateur, le profil conservé rouvre le jeu sans réseau et permet un coup",
+      "observed": "Après fermeture du navigateur, le profil conservé rouvre le jeu sans réseau et permet un coup",
+      "status": "passed"
+    },
+    {
+      "id": "PWA04-api-hors-ligne",
+      "expected": "Secret R R B V, proposition R R R R : 2/0, 1 essai, même écran ; rechargement = not-started",
+      "observed": "Secret R R B V, proposition R R R R : 2/0, 1 essai, même écran ; rechargement = not-started",
+      "status": "passed"
+    },
+    {
+      "id": "PWA05-mise-a-jour",
+      "expected": "Nouvelle version en attente, partie préservée avant accord, actualisation et ancien cache supprimé après clic",
+      "observed": "Nouvelle version en attente, partie préservée avant accord, actualisation et ancien cache supprimé après clic",
+      "status": "passed"
+    },
+    {
+      "id": "PWA06-cache-et-erreurs",
+      "expected": "Cache limité aux fichiers statiques, aucun secret ni URL de test persisté, aucune erreur JS",
+      "observed": "Cache limité aux fichiers statiques, aucun secret ni URL de test persisté, aucune erreur JS",
+      "status": "passed"
+    }
+  ],
+  "runtimeErrors": [],
+  "limitations": [
+    "Installation réelle depuis une icône non effectuée",
+    "Aucun smartphone physique utilisé",
+    "Mise à jour du cache simulée sur serveur local"
+  ],
+  "target": "http://127.0.0.1:63321/code-secret/",
+  "browser": "158.0.8127.109",
+  "installability": {
+    "installabilityErrors": []
+  },
+  "qrDecoder": {
+    "supported": false
+  },
+  "cachedResources": [
+    "/code-secret/index.html",
+    "/code-secret/style.css",
+    "/code-secret/game.js",
+    "/code-secret/app.js",
+    "/code-secret/pwa.js",
+    "/code-secret/manifest.webmanifest",
+    "/code-secret/icons/icon.svg",
+    "/code-secret/icons/icon-192.png",
+    "/code-secret/icons/icon-512.png",
+    "/code-secret/icons/icon-maskable-512.png",
+    "/code-secret/icons/apple-touch-icon.png"
+  ],
+  "status": "passed",
+  "finishedAt": "2026-12-12T09:20:05.227Z",
+  "summary": {
+    "passed": 6,
+    "failed": 0
+  }
+}

@@ -4,7 +4,7 @@ Jeu solo de déduction inspiré du Mastermind, réalisé avec Codex dans le cadr
 
 ## État actuel
 
-- **Disponible :** version **0.2.0**, jeu en ligne et local, historique, commandes au clavier et API commune de test **0.2** (fonctions JavaScript pour vérifier la partie affichée).
+- **Disponible :** version **0.3.0**, jeu en ligne et local, historique, commandes au clavier, API commune de test **0.2** et préparation PWA avec icône, hors-ligne et mises à jour contrôlées.
 - **Jouer en ligne :** [Code secret sur GitHub Pages](https://blackcat98simo.github.io/code-secret/).
 - **Dépôt :** [BlackCat98Simo/code-secret](https://github.com/BlackCat98Simo/code-secret). Le moteur courant vérifié correspond au [commit ecfdbbb](https://github.com/BlackCat98Simo/code-secret/commit/ecfdbbb186e5aa11064e6973f6621983ae120fb2), après intégration de la correction API locale.
 - **Version J1 publiée :** [tag jalon-1](https://github.com/BlackCat98Simo/code-secret/tree/jalon-1), sur le [commit ccd7755](https://github.com/BlackCat98Simo/code-secret/commit/ccd7755bce00a63ef0d1829450cef511c5d2d84d). Ce tag conserve la version remise ; les mises à jour de documentation sur `main` ne le déplacent pas.
@@ -20,6 +20,16 @@ Pour jouer localement, téléchargez le dépôt avec **Code > Download ZIP**, ex
 3. Lisez les deux nombres, **bien placées** et **mal placées**, puis ajustez votre proposition. **Nouvelle partie** efface les essais et tire un code.
 
 Clavier : Tab pour parcourir les commandes, flèches pour les listes, Entrée pour valider. Les noms et lettres accompagnent les couleurs. Exemple : choisir trois couleurs puis valider doit afficher un refus, sans modifier le compteur ni l’historique ; compléter la quatrième permet de compter un essai.
+
+## Installer le jeu et l’ouvrir depuis un téléphone
+
+Sur [le site publié](https://blackcat98simo.github.io/code-secret/), ouvrez **Installer le jeu**, sous les règles. Une icône personnalisée à quatre pions et le nom **Code secret** sont prévus pour l’écran d’accueil. Le bouton d’installation apparaît si le navigateur le propose ; sinon, suivez l’aide Android, iPhone/iPad ou ordinateur affichée sur la page. [Guide d’installation, hors-ligne et limites](docs/pwa.md).
+
+Ce QR code ouvre l’adresse publique normale, sans `?test=1`. Scannez-le avec votre téléphone, puis ouvrez **Installer le jeu** :
+
+![QR code vers le jeu publié](docs/images/qr-code-secret.png)
+
+Après un premier chargement complet en ligne, le jeu peut être rouvert hors connexion. Une nouvelle partie démarre : la partie précédente n’est pas sauvegardée. Une mise à jour prête est signalée ; l’actualisation attend votre clic et recommence la partie. L’installation sur un appareil physique et le lancement depuis son icône restent à essayer.
 
 ## Règles et sources
 
@@ -53,6 +63,20 @@ L’auteur du projet a testé le jeu publié dans le navigateur **Ecosia**, avec
 
 **Attendu :** boutons utilisables, indices lisibles et proposition consultable dans l’historique. **Observé et rapporté par l’auteur :** les boutons, les indices et l’historique fonctionnent correctement dans les trois formats ; aucun problème constaté. Il s’agit d’un test manuel par simulation dans le navigateur, et non d’un essai sur ces appareils physiques. La version d’Ecosia et les dimensions exactes des profils ne sont pas précisées dans ce relevé.
 
+### Essai dans le navigateur interne de Codex à 375 px
+
+Le **12 décembre 2026**, sur le jeu publié en version **0.2.0**, Codex a utilisé une fenêtre de **375 × 812 px**, sélectionné **rouge, bleu, vert, jaune**, puis validé une proposition. Attendu : proposition acceptée, commandes accessibles, indices et historique concordants. Observé : **Essai 2 / 10**, **9 essais restants**, **1 couleur bien placée et 1 mal placée**, et la même proposition avec les mêmes indices dans l’historique. Aucun débordement horizontal ni problème de commande constaté sur ce parcours ; aucune correction de mise en page nécessaire.
+
+Cette capture conserve le résultat observé avant l’ajout de la PWA ; elle illustre une simulation, pas un essai sur téléphone physique.
+
+![Une proposition validée à 375 px dans le navigateur interne de Codex](docs/images/test-mobile-375-2026-12-12.jpg)
+
+### PWA et test API de l’atelier 6 — 12 décembre 2026
+
+Version publiée **0.3.0**, [commit 3cfdd70](https://github.com/BlackCat98Simo/code-secret/commit/3cfdd703e2e682bb72db2b62f22b913af12a57d5). **6 contrôles PWA locaux** et **5 contrôles PWA sur GitHub Pages réussis** dans Chrome **158.0.8127.109**, dont la fermeture du navigateur puis la réouverture hors ligne avec le même profil. Le test de mise à jour du cache a réussi sur le serveur local de test : la partie reste intacte avant le clic, puis le nouveau cache est activé et l’ancien supprimé. Les **25 tests du moteur**, la suite navigateur locale et les **25 scénarios jeu/API en ligne** ont aussi réussi. Les **12 ressources** de l’application publiée correspondent au manifeste de vérification.
+
+Test demandé page 18 : secret **rouge–rouge–bleu–vert**, proposition API **rouge–rouge–rouge–rouge** ; attendu et obtenu **2 bien placées, 0 mal placée, 1 essai utilisé**. L’écran affiche le même coup, les mêmes indices, **Essai 2 / 10** et **9 restants**. Ce cas a aussi réussi hors connexion. [Détail des consignes, résultats, preuves et étapes manuelles restantes](docs/pwa.md).
+
 ### Vérification initiale sur GitHub Pages du 20 novembre 2026
 
 Le **20 novembre 2026**, **24 scénarios automatisés réussis, aucun échec**, sur [le site publié](https://blackcat98simo.github.io/code-secret/), avec Chrome **157.0.8103.79** sur Windows, piloté par Playwright dans un contexte neuf, sans cache préalable et avec les service workers bloqués. Version **0.2.0**, publication correspondant au [commit 5513df4](https://github.com/BlackCat98Simo/code-secret/commit/5513df463a1fddce4b487c6df2ecb7029119d561) ; les quatre fichiers du jeu sont identiques à ceux du tag `jalon-1`.
@@ -77,6 +101,8 @@ Correction documentée : pour le secret rouge–rouge–bleu–vert et quatre ro
 | [index.html](index.html), [style.css](style.css) | Page, règles affichées et présentation |
 | [game.js](game.js) | Moteur : validation, indices, état de la partie |
 | [app.js](app.js) | Commandes visibles et API sur la même instance |
+| [manifest.webmanifest](manifest.webmanifest), [pwa.js](pwa.js), [sw.js](sw.js) | Installation, aide et cache hors ligne versionné |
+| [Guide PWA](docs/pwa.md) | Installation, QR code, mises à jour et preuves de tests |
 | [AGENTS.md](AGENTS.md) | Consignes durables pour travailler sur le projet |
 | [tests/](tests/) | Tests du moteur et du navigateur |
 | [Guide API](docs/api.md) | Accès avec `?test=1`, appels et erreurs |
@@ -84,7 +110,7 @@ Correction documentée : pour le secret rouge–rouge–bleu–vert et quatre ro
 
 ## Limites, questions ouvertes et reprise
 
-Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les contrôles automatisés des largeurs mobiles sont complétés par l’essai manuel en simulation dans Ecosia décrit ci-dessus. Téléphone réel, lecteur d’écran et relecture par un camarade restent à vérifier. Aucune sauvegarde de partie ni installation PWA (application web installable) n’est fournie.
+Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les simulations mobiles Ecosia et Codex sont décrites ci-dessus. Téléphone réel, installation depuis une icône sur un appareil physique, scan réel du QR code, lecteur d’écran et relecture par un camarade restent à vérifier. La PWA est préparée et ses critères techniques ont été contrôlés dans Chrome ; les fonctions disponibles varient selon le navigateur. Aucune sauvegarde de partie n’est fournie.
 
 Questions ouvertes : l’interface reste-t-elle confortable sur un vrai téléphone ? L’API passera-t-elle l’outil enseignant sur la version publiée ? Pour J2 : compléter ces deux vérifications et recueillir le retour d’un camarade. La prise en compte d’AGENTS.md devra être contrôlée dans une nouvelle tâche ; sa seule présence ne garantit pas le résultat.
 

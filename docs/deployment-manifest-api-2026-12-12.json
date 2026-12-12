@@ -1,0 +1,22 @@
+{
+  "commit": "ecfdbbb186e5aa11064e6973f6621983ae120fb2",
+  "tagCommit": "ccd7755bce00a63ef0d1829450cef511c5d2d84d",
+  "assets": [
+    {
+      "path": "app.js",
+      "sha": "1cc1f41966feb61e288cacb0e625620ac34d105e"
+    },
+    {
+      "path": "game.js",
+      "sha": "1d9fb2b5d252ed50645fa318915680c5a275f347"
+    },
+    {
+      "path": "index.html",
+      "sha": "b40d04e82c1fb6b0de07514f216068b52989b1bf"
+    },
+    {
+      "path": "style.css",
+      "sha": "cd606613f8d5e4da01f845c78a1abad147153556"
+    }
+  ]
+}

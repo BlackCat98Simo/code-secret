@@ -70,6 +70,10 @@ La cible par défaut est le site GitHub Pages. `BASE_URL` permet de choisir une 
 
 [Bilan complet](api-audit-2026-12-12.md) : API déjà intégrée, correction locale des tableaux reçus publiée, 25 tests du moteur réussis, suite navigateur locale réussie et 25 scénarios distants réussis. Le rapport de novembre reste conservé ; le nouveau résultat figure dans [api-audit-2026-12-12-pages.json](api-audit-2026-12-12-pages.json).
 
+## Préparation PWA et atelier 6
+
+La version 0.3.0 ajoute l’installation préparée, une icône et un QR personnalisés, le hors-ligne et la mise à jour contrôlée. [Guide et preuves PWA](pwa.md) : 6 contrôles PWA locaux et 5 distants réussis, plus 25 scénarios jeu/API rejoués avec succès sur le nouveau site. Le test R R B V / R R R R donne bien 2/0 et 1 essai à l’écran et dans l’API, également hors connexion. Le README contient la capture historique du parcours Codex à 375 px.
+
 ## Non vérifié
 
 Appareil tactile réel, lecteur d’écran, outil officiel de l’enseignant et relecture par un camarade. La présence et le contenu d’AGENTS.md sont contrôlés ; sa découverte et son application dans une nouvelle session restent à vérifier. La vérification en ligne ci-dessus remplace la précédente limite concernant l’URL publiée.
