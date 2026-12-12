@@ -1,6 +1,6 @@
 # Installation et vérification PWA — version 0.3.0
 
-Ce bilan conserve les vérifications initiales de la version 0.3.0. La version courante 0.4.0 ajoute une [palette visuelle et une protection des couleurs](colors-2026-12-12.md). L’auteur rapporte désormais une installation et une utilisation sur Samsung Galaxy ; les couleurs en mode nuit après correction et le mode avion sur ce téléphone restent à confirmer.
+Ce bilan conserve les vérifications initiales de la version 0.3.0. La version courante 0.4.0 ajoute une [palette visuelle et une protection des couleurs](colors-2026-12-12.md). L’auteur rapporte une installation et une utilisation sur Samsung Galaxy et confirme, le 12 décembre 2026, que le jaune et l’orange s’affichent correctement en mode nuit et que la sélection est plus confortable en version 0.4.0. Le mode avion sur ce téléphone reste à vérifier.
 
 [Retour au README](../README.md)
 

@@ -76,10 +76,10 @@ La version 0.3.0 ajoute l’installation préparée, une icône et un QR personn
 
 ## Non vérifié
 
-Les nouveaux essais sur téléphone et le retour du camarade sont rapportés dans le [bilan couleurs et ergonomie](colors-2026-12-12.md). Restent à vérifier : résultat de la correction en mode nuit sur Samsung, lecteur d’écran et outil officiel de l’enseignant. La présence et le contenu d’AGENTS.md sont contrôlés ; sa découverte et son application dans une nouvelle session restent à vérifier. La vérification en ligne ci-dessus remplace la précédente limite concernant l’URL publiée.
+Les nouveaux essais sur téléphone et le retour du camarade sont rapportés dans le [bilan couleurs et ergonomie](colors-2026-12-12.md). Restent à vérifier : mode avion sur le Samsung, lecteur d’écran et outil officiel de l’enseignant. La présence et le contenu d’AGENTS.md sont contrôlés ; sa découverte et son application dans une nouvelle session restent à vérifier. La vérification en ligne ci-dessus remplace la précédente limite concernant l’URL publiée.
 
 ## Palette visuelle et couleurs en mode nuit
 
 Version 0.4.0 : [attendus, avant/après, commandes et limites](colors-2026-12-12.md). Les anciens résultats et captures ci-dessus concernent leurs versions historiques.
 
-Le site publié au commit `254c448` a réussi 25 scénarios jeu/API, 8 contrôles couleur/ergonomie et 5 contrôles PWA. La suite navigateur locale et 6 contrôles PWA locaux ont également réussi. Le moteur reste inchangé. Le résultat de la correction sur le Samsung physique reste à confirmer.
+Le site publié au commit `254c448` a réussi 25 scénarios jeu/API, 8 contrôles couleur/ergonomie et 5 contrôles PWA. La suite navigateur locale et 6 contrôles PWA locaux ont également réussi. Le moteur reste inchangé. Le 12 décembre 2026, l’auteur confirme sur son Samsung Galaxy physique, en version 0.4.0 et en mode nuit, que le jaune et l’orange s’affichent correctement et que la sélection est plus confortable. Ce retour manuel est distinct des simulations et ne constitue pas un nouveau test du camarade.
