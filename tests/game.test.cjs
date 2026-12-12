@@ -47,6 +47,25 @@ test('redémarrage et protection des copies', () => {
   assert.deepEqual(game.snapshot(), { status: 'playing', attempts: 0, history: [], lastGuess: null, lastResult: null, lastError: null });
 });
 
+test('le secret et la proposition utilisent les quatre couleurs indexées', () => {
+  const game = createGame();
+  const code = [...secret];
+  code[Symbol.iterator] = function* () { yield 'violet'; };
+  game.start({ secret: code });
+  const state = game.submit(code);
+  assert.equal(state.status, 'won');
+  assert.deepEqual(state.history, [{ guess: secret, result: { wellPlaced: 4, misplaced: 0 } }]);
+});
+
+test('une méthode de tableau remplacée ne contourne pas le refus d’une couleur', () => {
+  const game = createGame(); game.start({ secret });
+  const guess = ['rouge', 'rouge', 'bleu', 'rose'];
+  guess.some = () => false;
+  const state = game.submit(guess);
+  assert.equal(state.lastError?.code, 'invalid-color');
+  assert.equal(state.attempts, 0);
+});
+
 test('état initial et priorité game-not-started', () => {
   const game = createGame();
   assert.deepEqual(game.snapshot(), { status: 'not-started', attempts: 0, history: [], lastGuess: null, lastResult: null, lastError: null });

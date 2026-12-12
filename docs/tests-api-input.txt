@@ -1,0 +1,27 @@
+Vérification de l’API 0.2, version du jeu 0.2.0 — 12 décembre 2026
+Environnement : Windows, Node.js 24.22.3, Chrome 158.0.8127.109,
+Playwright 1.62.1. Vérifications locales.
+
+Avant : moteur du commit df1dfe7. Après : moteur du commit qui ajoute ce relevé.
+Rejouer les deux cas sur chaque moteur avec les nouvelles assertions :
+node --test --test-name-pattern 'couleurs indexées|contourne' tests/game.test.cjs
+
+1. Secret et proposition rouge, rouge, bleu, vert, avec un itérateur
+   personnalisé qui ne produit que violet.
+   Attendu : victoire et quatre couleurs indexées dans l’historique,
+   avec 4 bien placées et 0 mal placée.
+   Avant : état playing au lieu de won.
+   Après : victoire, historique et indices conformes.
+
+2. Proposition rouge, rouge, bleu, rose avec une méthode some qui renvoie false.
+   Attendu : invalid-color et aucun essai compté.
+   Avant : aucun code d’erreur retourné.
+   Après : invalid-color, 0 essai.
+
+node --test tests/game.test.cjs tests/score-regression.cjs
+25 réussites, 0 échec, dont T01–T09 et le cas valide avec répétitions (2 bien, 0 mal).
+
+node tests/browser.cjs
+Réussi : API et écran synchronisés dans les deux sens, T01–T09,
+refus, redémarrage, victoire et défaite, clavier et largeurs simulées
+320, 390 et 720 px. Aucune erreur JavaScript observée.

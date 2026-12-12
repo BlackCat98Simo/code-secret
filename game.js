@@ -10,14 +10,19 @@
     'game-not-started': 'Démarrez une partie avant de proposer un code.',
     'game-finished': 'Partie terminée. Lancez une nouvelle partie.'
   };
-  function validate(code) {
+  function readCode(code) {
     if (!Array.isArray(code)) return 'invalid-type';
-    for (let i = 0; i < code.length; i++) {
-      if (!Object.hasOwn(code, i) || typeof code[i] !== 'string') return 'invalid-type';
+    const length = code.length;
+    const colors = [];
+    for (let i = 0; i < length; i++) {
+      if (!Object.hasOwn(code, i)) return 'invalid-type';
+      const color = code[i];
+      if (typeof color !== 'string') return 'invalid-type';
+      if (length === 4) colors.push(color);
     }
-    if (code.length !== 4) return 'invalid-length';
-    if (code.some(color => !PALETTE.includes(color))) return 'invalid-color';
-    return null;
+    if (length !== 4) return 'invalid-length';
+    if (colors.some(color => !PALETTE.includes(color))) return 'invalid-color';
+    return colors;
   }
 
   function score(secret, guess) {
@@ -53,29 +58,30 @@
       };
     }
     function start(options = {}) {
-      let error = null;
       if (options === null || typeof options !== 'object' ||
           Object.getPrototypeOf(options) !== Object.prototype ||
-          Reflect.ownKeys(options).some(key => key !== 'secret')) error = 'invalid-options';
-      const imposed = !error && Object.hasOwn(options, 'secret');
-      if (!error && imposed) error = validate(options.secret);
-      if (error) throw Object.assign(new Error(messages[error]), { code: error });
+          Reflect.ownKeys(options).some(key => key !== 'secret')) {
+        throw Object.assign(new Error(messages['invalid-options']), { code: 'invalid-options' });
+      }
+      const code = Object.hasOwn(options, 'secret') ? readCode(options.secret) :
+        Array.from({ length: 4 }, () => PALETTE[Math.floor(Math.random() * 6)]);
+      if (typeof code === 'string') throw Object.assign(new Error(messages[code]), { code });
       // Validate everything before changing even lastError or the current secret.
-      secret = imposed ? [...options.secret] : Array.from({ length: 4 }, () => PALETTE[Math.floor(Math.random() * 6)]);
+      secret = code;
       history = [];
       status = 'playing';
       lastError = null;
       return snapshot();
     }
     function submit(guess) {
-      const error = status === 'not-started' ? 'game-not-started' :
-        status !== 'playing' ? 'game-finished' : validate(guess);
-      if (error) {
-        lastError = { code: error, message: messages[error] };
+      const code = status === 'not-started' ? 'game-not-started' :
+        status !== 'playing' ? 'game-finished' : readCode(guess);
+      if (typeof code === 'string') {
+        lastError = { code, message: messages[code] };
         return snapshot();
       }
-      const result = score(secret, guess);
-      history.push({ guess: [...guess], result });
+      const result = score(secret, code);
+      history.push({ guess: code, result });
       lastError = null;
       if (result.wellPlaced === 4) status = 'won';
       else if (history.length === 10) status = 'lost';

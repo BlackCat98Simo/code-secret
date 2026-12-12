@@ -153,7 +153,27 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     assert.deepEqual(await page.evaluate(() => codeSecretTest.getState()), initial);
     url.search = '?test=0'; await page.goto(url.href);
     assert.equal(await page.evaluate(() => 'codeSecretTest' in window), false);
+    const robustInputs = await page.evaluate(async () => {
+      const url = new URL(location.href); url.searchParams.set('test', '1');
+      return url.href;
+    });
+    await page.goto(robustInputs); await page.waitForFunction(() => window.codeSecretTest);
+    const indexed = await page.evaluate(async () => {
+      const code = ['rouge', 'rouge', 'bleu', 'vert'];
+      code[Symbol.iterator] = function* () { yield 'violet'; };
+      await codeSecretTest.startGame({ secret: code });
+      const won = await codeSecretTest.submitGuess(code);
+      await codeSecretTest.startGame({ secret: ['rouge', 'rouge', 'bleu', 'vert'] });
+      const invalid = ['rouge', 'rouge', 'bleu', 'rose']; invalid.some = () => false;
+      return { won, refused: await codeSecretTest.submitGuess(invalid) };
+    });
+    assert.equal(indexed.won.status, 'won');
+    assert.deepEqual(indexed.won.lastGuess, ['rouge', 'rouge', 'bleu', 'vert']);
+    assert.deepEqual(indexed.won.lastResult, { wellPlaced: 4, misplaced: 0 });
+    assert.equal(indexed.refused.lastError.code, 'invalid-color'); assert.equal(indexed.refused.attempts, 0);
+    assert.equal(await page.locator('#history li').count(), 0);
     assert.deepEqual(errors, []);
+    console.log('PASS: indexed input arrays with overridden iterator and some; invalid color rejected without an attempt.');
     console.log('PASS: interface (invalid input, history, restart/focus, win on tenth, loss, locking, keyboard, widths 320/390/720); API 0.2 (T01-T09, conditional exposure, initial state, config, Promises, imposed secret, UI/API synchronization both directions, atomic rejection, error priorities, independent copies, lifecycle, reload); no JS errors.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

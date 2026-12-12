@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const baseURL = process.env.BASE_URL || 'https://blackcat98simo.github.io/code-secret/';
 const expectedAssets = JSON.parse(fs.readFileSync(process.env.DEPLOYMENT_MANIFEST || 'docs/deployment-manifest.json', 'utf8'));
+const reportPath = process.env.REPORT_PATH || 'docs/tests-pages.json';
 const report = {
   url: baseURL, startedAt: new Date().toISOString(), timezone: 'Europe/Zurich',
   codeVersion: '0.2.0', repositoryCommit: expectedAssets.commit, tag: 'jalon-1',
@@ -271,6 +272,22 @@ let browser;
     await page.goto(url.href); assert.equal(await page.evaluate(() => 'codeSecretTest' in window), false);
     await page.goto(baseURL); assert.equal(await page.evaluate(() => 'codeSecretTest' in window), false);
   });
+  await check('P15-tableaux-indexes', 'Les indices du tableau font foi même avec itérateur ou méthode some remplacés', async () => {
+    const observed = await page.evaluate(async () => {
+      const code = ['rouge', 'rouge', 'bleu', 'vert'];
+      code[Symbol.iterator] = function* () { yield 'violet'; };
+      await codeSecretTest.startGame({ secret: code });
+      const won = await codeSecretTest.submitGuess(code);
+      await codeSecretTest.startGame({ secret: ['rouge', 'rouge', 'bleu', 'vert'] });
+      const guess = ['rouge', 'rouge', 'bleu', 'rose']; guess.some = () => false;
+      return { won, refused: await codeSecretTest.submitGuess(guess) };
+    });
+    assert.equal(observed.won.status, 'won');
+    assert.deepEqual(observed.won.lastGuess, secret);
+    assert.deepEqual(observed.won.lastResult, { wellPlaced: 4, misplaced: 0 });
+    assert.equal(observed.refused.lastError.code, 'invalid-color');
+    assert.equal(observed.refused.attempts, 0); await coherent(observed.refused);
+  });
   await check('P14-erreurs-techniques', 'Aucune erreur JavaScript ni requête réseau échouée ; ressources du jeu sans erreur HTTP', async () => {
     assert.deepEqual(report.runtimeErrors, []); assert.deepEqual(report.failedRequests, []);
     const requiredFailures = report.httpErrors.filter(r => !r.url.endsWith('/favicon.ico'));
@@ -287,6 +304,6 @@ let browser;
   if (browser) await browser.close();
   report.finishedAt = new Date().toISOString();
   report.summary = { passed: report.checks.filter(c => c.status === 'passed').length, failed: report.checks.filter(c => c.status === 'failed').length };
-  fs.writeFileSync('docs/tests-pages.json', JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify({ status: report.status, ...report.summary }));
 });
