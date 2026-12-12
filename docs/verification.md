@@ -52,7 +52,7 @@ Parcours automatisé dans Chrome : ouvrir le fichier local, choisir trois couleu
 
 Le 20 novembre 2026, la suite [tests/published.cjs](../tests/published.cjs) a exécuté **24 scénarios avec succès** sur https://blackcat98simo.github.io/code-secret/. Chrome **157.0.8103.79**, Windows, Playwright, contexte neuf et service workers bloqués. Il s’agit de tests sur l’application distante, sans remplacement du moteur ni du générateur aléatoire.
 
-La version publiée testée correspond au commit `5513df463a1fddce4b487c6df2ecb7029119d561`. Les empreintes des quatre fichiers exécutés sont comparées au [manifeste de référence](deployment-manifest.json) : réponses HTTP 200 et contenus identiques au dépôt, également identiques aux fichiers du jeu dans le tag `jalon-1` (`ccd7755`). Les modifications de documentation et de tests ultérieures ne changent pas ces fichiers.
+La version publiée testée correspond au commit `5513df463a1fddce4b487c6df2ecb7029119d561`. Les empreintes des quatre fichiers exécutés sont comparées au [manifeste historique de novembre](deployment-manifest-2026-11-20.json) : réponses HTTP 200 et contenus identiques au dépôt, également identiques aux fichiers du jeu dans le tag `jalon-1` (`ccd7755`) à cette date. Le réaudit de décembre ci-dessous porte sur une correction ultérieure du moteur.
 
 Le [rapport JSON](tests-pages.json) conserve pour chaque scénario son identifiant, l’attendu, l’observé et le statut, ainsi que les versions, horaires UTC et empreintes contrôlées. Il comprend T01–T09, les refus (14 saisies, 12 démarrages invalides), les copies indépendantes, les getters, les promesses de mutation, la synchronisation écran/API dans les deux sens, les fins de partie, les redémarrages et le rechargement. Le jeu normal est aussi contrôlé au clavier ; l’interface est vérifiée aux largeurs 320, 390 et 720 px, avec un historique de dix essais pour le contrôle étroit.
 
@@ -64,7 +64,11 @@ Pour reproduire, depuis la racine, avec Chrome et Playwright disponibles selon l
 node tests/published.cjs
 ```
 
-La cible par défaut est le site GitHub Pages. `BASE_URL` permet de choisir une autre cible. Le manifeste décrit la version attendue : s’il y a une modification intentionnelle des fichiers du jeu, vérifier le nouveau commit puis actualiser ce manifeste avant de tester cette nouvelle version. La commande réécrit `docs/tests-pages.json` et les captures de travail ; conserver les anciennes preuves dans Git.
+La cible par défaut est le site GitHub Pages. `BASE_URL` permet de choisir une autre cible. Le [manifeste courant](deployment-manifest.json) décrit la version attendue : s’il y a une modification intentionnelle des fichiers du jeu, vérifier le nouveau commit puis actualiser ce manifeste avant de tester cette nouvelle version. La commande réécrit `docs/tests-pages.json` et les captures de travail ; définir `REPORT_PATH` pour conserver les anciennes preuves et écrire un nouveau rapport daté.
+
+## Réaudit du contrat du 12 décembre 2026
+
+[Bilan complet](api-audit-2026-12-12.md) : API déjà intégrée, correction locale des tableaux reçus publiée, 25 tests du moteur réussis, suite navigateur locale réussie et 25 scénarios distants réussis. Le rapport de novembre reste conservé ; le nouveau résultat figure dans [api-audit-2026-12-12-pages.json](api-audit-2026-12-12-pages.json).
 
 ## Non vérifié
 

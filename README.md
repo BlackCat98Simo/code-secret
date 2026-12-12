@@ -6,7 +6,7 @@ Jeu solo de déduction inspiré du Mastermind, réalisé avec Codex dans le cadr
 
 - **Disponible :** version **0.2.0**, jeu en ligne et local, historique, commandes au clavier et API commune de test **0.2** (fonctions JavaScript pour vérifier la partie affichée).
 - **Jouer en ligne :** [Code secret sur GitHub Pages](https://blackcat98simo.github.io/code-secret/).
-- **Dépôt :** [BlackCat98Simo/code-secret](https://github.com/BlackCat98Simo/code-secret). Le code vérifié correspond au [commit df1dfe7](https://github.com/BlackCat98Simo/code-secret/commit/df1dfe7c88d496f344f69d807c6a2f909d3b7328).
+- **Dépôt :** [BlackCat98Simo/code-secret](https://github.com/BlackCat98Simo/code-secret). Le moteur courant vérifié correspond au [commit ecfdbbb](https://github.com/BlackCat98Simo/code-secret/commit/ecfdbbb186e5aa11064e6973f6621983ae120fb2), après intégration de la correction API locale.
 - **Version J1 publiée :** [tag jalon-1](https://github.com/BlackCat98Simo/code-secret/tree/jalon-1), sur le [commit ccd7755](https://github.com/BlackCat98Simo/code-secret/commit/ccd7755bce00a63ef0d1829450cef511c5d2d84d). Ce tag conserve la version remise ; les mises à jour de documentation sur `main` ne le déplacent pas.
 
 ## Commencer et jouer
@@ -41,7 +41,13 @@ node --test tests/game.test.cjs tests/score-regression.cjs
 
 Le 20 novembre 2026, **23 tests automatisés réussis**, dont les neuf exemples du contrat, les erreurs et les fins de partie. Les tests du navigateur vérifient aussi la synchronisation de l’API avec l’écran. [Attendus, résultats, environnement et preuves](docs/verification.md).
 
-### Vérification sur GitHub Pages
+### Réaudit du contrat API 0.2 du 12 décembre 2026
+
+L’API était déjà présente avec **le même moteur et la même partie que l’interface**. Le réaudit a intégré au site une correction déjà disponible en local : lire les quatre couleurs indexées sans dépendre d’un itérateur ou d’un `some` remplacés sur les paramètres reçus. Les deux défauts ont été reproduits avant correction sur l’ancien site, puis les mêmes cas ont réussi après déploiement.
+
+Résultats du **12 décembre 2026** : **25 tests du moteur réussis**, suite navigateur locale réussie et **25 scénarios en ligne réussis**, avec Chrome **158.0.8127.109** sur Windows. T01–T09, erreurs et priorités, copies, promesses, même état entre écran et API, victoire au dixième essai, défaite et redémarrages sont vérifiés. [Bilan de conformité, plan réalisé, preuves avant/après et limites](docs/api-audit-2026-12-12.md) ; [rapport distant détaillé](docs/api-audit-2026-12-12-pages.json).
+
+### Vérification initiale sur GitHub Pages du 20 novembre 2026
 
 Le **20 novembre 2026**, **24 scénarios automatisés réussis, aucun échec**, sur [le site publié](https://blackcat98simo.github.io/code-secret/), avec Chrome **157.0.8103.79** sur Windows, piloté par Playwright dans un contexte neuf, sans cache préalable et avec les service workers bloqués. Version **0.2.0**, publication correspondant au [commit 5513df4](https://github.com/BlackCat98Simo/code-secret/commit/5513df463a1fddce4b487c6df2ecb7029119d561) ; les quatre fichiers du jeu sont identiques à ceux du tag `jalon-1`.
 

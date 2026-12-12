@@ -1,5 +1,5 @@
 {
-  "commit": "5513df463a1fddce4b487c6df2ecb7029119d561",
+  "commit": "ecfdbbb186e5aa11064e6973f6621983ae120fb2",
   "tagCommit": "ccd7755bce00a63ef0d1829450cef511c5d2d84d",
   "assets": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "path": "game.js",
-      "sha": "edd83812088fb4a00d19435b15da0cb68da4e865"
+      "sha": "1d9fb2b5d252ed50645fa318915680c5a275f347"
     },
     {
       "path": "index.html",

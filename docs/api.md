@@ -2,6 +2,8 @@
 
 [Retour au README](../README.md)
 
+API déjà intégrée au moteur et à la partie de l’interface. [Réaudit du contrat et résultats locaux/en ligne du 12 décembre 2026](api-audit-2026-12-12.md).
+
 Ouvrir `index.html?test=1` (ajouter `&test=1` si d’autres paramètres existent), puis utiliser la console du navigateur. L’API n’existe pas sans `test=1`. En mode test, l’état initial est `not-started` ; en mode normal, une partie aléatoire démarre automatiquement.
 
 ```js

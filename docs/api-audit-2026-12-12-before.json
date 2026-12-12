@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-12",
+  "target": "https://blackcat98simo.github.io/code-secret/?test=1",
+  "repositoryCommit": "cbadd71234857e7c1000643b915a025b3c7a707d",
+  "expected": {
+    "iterator": "won, quatre couleurs indexées et résultat 4/0",
+    "some": "invalid-color, 0 essai"
+  },
+  "observed": {
+    "iterator": {
+      "status": "playing",
+      "history": [
+        {
+          "guess": [
+            "violet"
+          ],
+          "result": {
+            "wellPlaced": 0,
+            "misplaced": 0
+          }
+        }
+      ]
+    },
+    "some": {
+      "error": null,
+      "attempts": 1
+    }
+  }
+}

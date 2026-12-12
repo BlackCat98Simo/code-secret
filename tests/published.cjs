@@ -273,6 +273,8 @@ let browser;
     await page.goto(baseURL); assert.equal(await page.evaluate(() => 'codeSecretTest' in window), false);
   });
   await check('P15-tableaux-indexes', 'Les indices du tableau font foi même avec itérateur ou méthode some remplacés', async () => {
+    const testURL = new URL(baseURL); testURL.searchParams.set('test', '1');
+    await page.goto(testURL.href); await page.waitForFunction(() => window.codeSecretTest);
     const observed = await page.evaluate(async () => {
       const code = ['rouge', 'rouge', 'bleu', 'vert'];
       code[Symbol.iterator] = function* () { yield 'violet'; };
