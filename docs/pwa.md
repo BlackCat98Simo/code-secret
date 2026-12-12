@@ -1,6 +1,6 @@
 # Installation et vérification PWA — version 0.3.0
 
-Ce bilan conserve les vérifications initiales de la version 0.3.0. La version courante 0.4.0 ajoute une [palette visuelle et une protection des couleurs](colors-2026-12-12.md). L’auteur rapporte une installation et une utilisation sur Samsung Galaxy et confirme, le 12 décembre 2026, que le jaune et l’orange s’affichent correctement en mode nuit et que la sélection est plus confortable en version 0.4.0. Le mode avion sur ce téléphone reste à vérifier.
+Ce bilan conserve les vérifications initiales de la version 0.3.0. La version courante 0.4.0 ajoute une [palette visuelle et une protection des couleurs](colors-2026-12-12.md). L’auteur rapporte une installation et une utilisation sur Samsung Galaxy et confirme, le 12 décembre 2026, que le jaune et l’orange s’affichent correctement en mode nuit et que la sélection est plus confortable en version 0.4.0. Il confirme également l’ouverture réussie du jeu sur ce téléphone réel en mode avion.
 
 [Retour au README](../README.md)
 
@@ -81,5 +81,6 @@ Le test distant ne modifie pas le service worker publié pour simuler une autre 
 ## À compléter par un essai manuel réel
 
 - Scanner le QR, installer sur un téléphone ou un ordinateur compatible, lancer depuis l’icône, fermer puis rouvrir en mode avion.
+- L’installation et l’ouverture en mode avion sur Samsung Galaxy sont désormais confirmées par l’auteur. Ce retour porte sur l’ouverture ; les commandes, les indices et l’historique d’un nouvel essai en mode avion sur ce téléphone restent à documenter.
 - Noter le modèle réel, le navigateur, la version du jeu, l’affichage depuis l’icône et le résultat observé. Les preuves automatisées initiales ci-dessus n’utilisent aucun appareil physique ; l’essai Samsung rapporté ultérieurement est décrit dans le bilan lié en tête de page.
 - Vérifier le lecteur d’écran et, si disponible, l’outil officiel du professeur. Le hors-ligne peut être perdu si le navigateur efface son cache ; il ne sauvegarde pas la partie.

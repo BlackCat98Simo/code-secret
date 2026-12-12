@@ -76,7 +76,7 @@ La version 0.3.0 ajoute l’installation préparée, une icône et un QR personn
 
 ## Non vérifié
 
-Les nouveaux essais sur téléphone et le retour du camarade sont rapportés dans le [bilan couleurs et ergonomie](colors-2026-12-12.md). Restent à vérifier : mode avion sur le Samsung, lecteur d’écran et outil officiel de l’enseignant. La présence et le contenu d’AGENTS.md sont contrôlés ; sa découverte et son application dans une nouvelle session restent à vérifier. La vérification en ligne ci-dessus remplace la précédente limite concernant l’URL publiée.
+Les nouveaux essais sur téléphone et le retour du camarade sont rapportés dans le [bilan couleurs et ergonomie](colors-2026-12-12.md). L’auteur confirme aussi l’ouverture réussie du jeu en mode avion sur son Samsung Galaxy physique. Le lecteur d’écran reste à vérifier ; aucun outil officiel enseignant n’est fourni aux étudiants. La présence et le contenu d’AGENTS.md sont contrôlés ; sa découverte et son application dans une nouvelle session restent à vérifier. La vérification en ligne ci-dessus remplace la précédente limite concernant l’URL publiée.
 
 ## Palette visuelle et couleurs en mode nuit
 

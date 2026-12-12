@@ -29,7 +29,9 @@ Ce QR code ouvre l’adresse publique normale, sans `?test=1`. Scannez-le avec v
 
 ![QR code vers le jeu publié](docs/images/qr-code-secret.png)
 
-Après un premier chargement complet en ligne, le jeu peut être rouvert hors connexion. Une nouvelle partie démarre : la partie précédente n’est pas sauvegardée. Une mise à jour prête est signalée ; l’actualisation attend votre clic et recommence la partie. L’auteur a installé et utilisé le jeu sur son Samsung Galaxy. La réouverture en mode avion sur cet appareil reste à vérifier.
+Après un premier chargement complet en ligne, le jeu peut être rouvert hors connexion. Une nouvelle partie démarre : la partie précédente n’est pas sauvegardée. Une mise à jour prête est signalée ; l’actualisation attend votre clic et recommence la partie. L’auteur a installé et utilisé le jeu sur son Samsung Galaxy.
+
+**Ouverture en mode avion — essai manuel sur téléphone réel :** l’auteur confirme avoir ouvert le jeu avec succès sur son **Samsung Galaxy en mode avion**. Attendu : le jeu s’ouvre ; résultat rapporté par l’auteur : **réussi**.
 
 ## Règles et sources
 
@@ -139,8 +141,8 @@ J’ai essayé [Chromatique, le jeu de mon camarade](https://dycms.github.io/chr
 
 ## Limites, questions ouvertes et reprise
 
-Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les simulations mobiles Ecosia et Codex sont décrites ci-dessus. Installation et utilisation sur Samsung Galaxy ainsi que retour d’un camarade sont rapportés ci-dessus. L’auteur confirme les couleurs corrigées en mode nuit et une sélection plus confortable sur son téléphone avec la version 0.4.0. Restent à vérifier : le mode avion sur cet appareil, le scan réel du QR code et le lecteur d’écran. La PWA est préparée et ses critères techniques ont été contrôlés dans Chrome ; les fonctions disponibles varient selon le navigateur. Aucune sauvegarde de partie n’est fournie.
+Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les simulations mobiles Ecosia et Codex sont décrites ci-dessus. Installation et utilisation sur Samsung Galaxy ainsi que retour d’un camarade sont rapportés ci-dessus. L’auteur confirme les couleurs corrigées en mode nuit, une sélection plus confortable sur son téléphone avec la version 0.4.0 et l’ouverture réussie du jeu en mode avion. Restent à vérifier : le scan réel du QR code et le lecteur d’écran. La PWA est préparée et ses critères techniques ont été contrôlés dans Chrome ; les fonctions disponibles varient selon le navigateur. Aucune sauvegarde de partie n’est fournie.
 
-Pour J2 : partager et discuter les résultats API croisés, finaliser la documentation et le tag `final`, puis remettre les liens et la capsule individuelle de 4 à 5 minutes sur Cyberlearn. Aucun outil enseignant n’est fourni aux étudiants ; les tests documentés ici sont ceux du projet. Le mode avion sur le Samsung et un nouveau retour du camarade sur la palette restent des compléments possibles.
+Pour J2 : partager et discuter les résultats API croisés, finaliser la documentation et le tag `final`, puis remettre les liens et la capsule individuelle de 4 à 5 minutes sur Cyberlearn. Aucun outil enseignant n’est fourni aux étudiants ; les tests documentés ici sont ceux du projet. Un nouveau retour du camarade sur la palette reste un complément possible.
 
 Projet individuel maintenu dans le dépôt de **BlackCat98Simo**. Pour signaler un problème : [ouvrir une issue](https://github.com/BlackCat98Simo/code-secret/issues) avec les étapes, le résultat attendu, le résultat observé et la version utilisée, sans donnée privée. Aucun compte, paiement, service d’IA ou clé d’accès n’est intégré au jeu.
