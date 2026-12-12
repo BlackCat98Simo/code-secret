@@ -72,7 +72,7 @@ L'empreinte SHA-256 du testeur exécuté est `e3e7f72787c3af45494687706f9f85e58e
 
 Le rapport annonce **prévus, lancés, réussis, écarts et non vérifiés**. Tous les parcours sont enregistrés avant le lancement. Un échec d'assertion est un écart ; un délai, une navigation impossible ou une commande introuvable est non vérifié. Les autres parcours sont tentés dans des contextes neufs. Une interruption globale laisse les parcours non lancés dans le rapport. Le code de sortie vaut 1 en présence d'un écart ou d'un non-vérifié.
 
-Les tests croisés ont été exécutés le **12 décembre 2026** avec les mêmes sources 1.0.1 et la même empreinte : **24/24 réussis sur Code secret ; 23/24 sur Chromatique, un écart A12 et aucun non-vérifié**. Les deux rapports distincts et la sonde complémentaire sont reliés dans le [bilan comparatif](rapports/croises-api-2026-12-12.md). Le retour personnel de l'auteur sur le jeu du camarade reste à communiquer.
+Les tests croisés ont été exécutés le **12 décembre 2026** avec les mêmes sources 1.0.1 et la même empreinte : **24/24 réussis sur Code secret ; 23/24 sur Chromatique, un écart A12 et aucun non-vérifié**. Les deux rapports distincts et la sonde complémentaire sont reliés dans le [bilan comparatif](rapports/croises-api-2026-12-12.md). Le [retour personnel de l'auteur](../README.md#retour-personnel-après-essai-de-chromatique) est documenté séparément dans le README du jeu.
 
 Pour rejouer la même suite API sur les deux jeux en préservant les rapports existants :
 

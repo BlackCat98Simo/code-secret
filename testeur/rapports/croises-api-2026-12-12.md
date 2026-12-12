@@ -60,4 +60,4 @@ Dans A12, l’exception interrompt la vérification groupée avant son second so
 
 Ce résultat décrit un cas d’appel programmatique à l’API, pas une erreur observée lors d’une sélection normale de couleurs dans l’interface. La suite UI spécifique de Code secret n’a pas été utilisée sur Chromatique. Les essais ne valent ni une note ni une décision de validation de l’enseignant.
 
-Le rapport du camarade est prêt à être partagé et discuté par l’auteur. **Le retour personnel de l’auteur sur le jeu du camarade sera ajouté au README lorsqu’il sera communiqué.** Les observations automatiques ci-dessus constituent une trace technique distincte de cet avis.
+Le rapport du camarade est prêt à être partagé et discuté par l’auteur. Son [retour personnel dans le README](../../README.md#retour-personnel-après-essai-de-chromatique) souligne les trois modes de jeu et signale des couleurs mal représentées en mode nuit. Les observations automatiques ci-dessus constituent une trace technique distincte de cet avis.

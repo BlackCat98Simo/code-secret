@@ -116,7 +116,11 @@ Le **12 décembre 2026**, sur la version publiée **0.4.0**, **24 contrôles API
 
 Les **tests API croisés du 12 décembre 2026** ont utilisé la même suite 1.0.1 sur les deux URL : **Code secret, 24/24 réussis ; [Chromatique du camarade](https://dycms.github.io/chromatique/), 23/24 réussis, un écart A12, aucun contrôle non vérifié**. Les neuf exemples officiels et les 2592 comparaisons de scores réussissent sur chaque jeu. L’écart reproduit concerne un tableau à itérateur personnalisé, qui provoque un `TypeError` sur Chromatique. [Comparaison, deux rapports et diagnostic reproductible](testeur/rapports/croises-api-2026-12-12.md).
 
-Le retour personnel de l’auteur sur le jeu du camarade sera ajouté lorsqu’il sera communiqué. Restent aussi à effectuer par l’auteur : partager et discuter le rapport avec le camarade, partager sur Cyberlearn le prompt réellement envoyé et présenter un résultat et une limite du testeur. Les bonus de mutation sont exclus.
+Restent à effectuer par l’auteur : partager et discuter le rapport avec le camarade, partager sur Cyberlearn le prompt réellement envoyé et présenter un résultat et une limite du testeur. Les bonus de mutation sont exclus.
+
+### Retour personnel après essai de Chromatique
+
+J’ai essayé [Chromatique, le jeu de mon camarade](https://dycms.github.io/chromatique/). J’ai trouvé intéressant de constater que, malgré la similitude de nos deux jeux, plusieurs choix étaient différents, notamment la présence de **trois modes de jeu**. Le seul problème que j’ai remarqué concerne l’affichage de certaines couleurs en **mode nuit**, qui ne correspondaient pas aux teintes attendues. J’avais rencontré un problème comparable sur mon propre jeu en l’ouvrant sur mon téléphone. Un point à améliorer serait donc de préserver la fidélité des couleurs en mode nuit.
 
 ## Se repérer
 
@@ -137,6 +141,6 @@ Le retour personnel de l’auteur sur le jeu du camarade sera ajouté lorsqu’i
 
 Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les simulations mobiles Ecosia et Codex sont décrites ci-dessus. Installation et utilisation sur Samsung Galaxy ainsi que retour d’un camarade sont rapportés ci-dessus. L’auteur confirme les couleurs corrigées en mode nuit et une sélection plus confortable sur son téléphone avec la version 0.4.0. Restent à vérifier : le mode avion sur cet appareil, le scan réel du QR code et le lecteur d’écran. La PWA est préparée et ses critères techniques ont été contrôlés dans Chrome ; les fonctions disponibles varient selon le navigateur. Aucune sauvegarde de partie n’est fournie.
 
-Pour J2 : ajouter le retour personnel sur le jeu du camarade lorsqu’il sera communiqué, partager et discuter les résultats API croisés, finaliser la documentation et le tag `final`, puis remettre les liens et la capsule individuelle de 4 à 5 minutes sur Cyberlearn. Aucun outil enseignant n’est fourni aux étudiants ; les tests documentés ici sont ceux du projet. Le mode avion sur le Samsung et un nouveau retour du camarade sur la palette restent des compléments possibles.
+Pour J2 : partager et discuter les résultats API croisés, finaliser la documentation et le tag `final`, puis remettre les liens et la capsule individuelle de 4 à 5 minutes sur Cyberlearn. Aucun outil enseignant n’est fourni aux étudiants ; les tests documentés ici sont ceux du projet. Le mode avion sur le Samsung et un nouveau retour du camarade sur la palette restent des compléments possibles.
 
 Projet individuel maintenu dans le dépôt de **BlackCat98Simo**. Pour signaler un problème : [ouvrir une issue](https://github.com/BlackCat98Simo/code-secret/issues) avec les étapes, le résultat attendu, le résultat observé et la version utilisée, sans donnée privée. Aucun compte, paiement, service d’IA ou clé d’accès n’est intégré au jeu.
