@@ -72,7 +72,7 @@ La cible par défaut est le site GitHub Pages. `BASE_URL` permet de choisir une 
 
 ## Préparation PWA et atelier 6
 
-La version 0.3.0 ajoute l’installation préparée, une icône et un QR personnalisés, le hors-ligne et la mise à jour contrôlée. [Guide et preuves PWA](pwa.md) : 6 contrôles PWA locaux et 5 distants réussis, plus 25 scénarios jeu/API rejoués avec succès sur le nouveau site. Le test R R B V / R R R R donne bien 2/0 et 1 essai à l’écran et dans l’API, également hors connexion. Le README contient la capture historique du parcours Codex à 375 px.
+La version 0.3.0 ajoute l’installation préparée, une icône et un QR personnalisés, le hors-ligne et la mise à jour contrôlée. [Guide et preuves PWA](pwa.md) : 6 contrôles PWA locaux et 5 distants réussis, plus 25 scénarios jeu/API rejoués avec succès sur le nouveau site. Le test R R B V / R R R R donne bien 2/0 et 1 essai à l’écran et dans l’API, également hors connexion. La capture historique du parcours Codex à 375 px est conservée dans l’[historique détaillé](historique-verifications.md).
 
 ## Non vérifié
 
