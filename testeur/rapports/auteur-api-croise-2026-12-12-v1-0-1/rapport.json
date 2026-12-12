@@ -1,0 +1,2865 @@
+{
+  "url": "https://blackcat98simo.github.io/code-secret/",
+  "startedAt": "2026-12-12T11:33:18.961Z",
+  "gameVersion": "0.4.0",
+  "repositoryRevision": null,
+  "testerVersion": "1.0.1",
+  "testerSha256": "e3e7f72787c3af45494687706f9f85e58e056bdcadf90001800d588acbad2e30",
+  "environment": {
+    "os": "win32",
+    "node": "v24.22.3",
+    "browser": "158.0.8127.109",
+    "headed": false,
+    "serviceWorkers": "blocked",
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  },
+  "cases": [
+    {
+      "suite": "api",
+      "id": "A01",
+      "title": "Exposition conditionnelle",
+      "expected": "Objet absent sans test=1 et avec test=0 ; présent avec test=1, autres paramètres conservés.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Charger les trois modes",
+          "observed": {
+            "sansParametre": "absent",
+            "test0": "absent",
+            "test1": "présent",
+            "autresParametres": "conservés"
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:33:35.407Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:33:47.077Z"
+    },
+    {
+      "suite": "api",
+      "id": "A02",
+      "title": "État initial et refus avant démarrage",
+      "expected": "not-started, 0 essai, champs last nuls ; null refusé avec game-not-started, seule lastError change.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "submitGuess(null) avant startGame",
+          "observed": {
+            "status": "not-started",
+            "attempts": 0,
+            "history": [],
+            "lastGuess": null,
+            "lastResult": null,
+            "lastError": {
+              "code": "game-not-started",
+              "message": "Démarrez une partie avant de proposer un code."
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:33:47.136Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:33:54.775Z"
+    },
+    {
+      "suite": "api",
+      "id": "A03",
+      "title": "Configuration et lectures synchrones",
+      "expected": "Version 0.2, palette exacte, quatre positions, dix essais, répétitions ; copies indépendantes.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Lire puis modifier la copie de configuration",
+          "observed": {
+            "version": "0.2",
+            "original": {
+              "apiVersion": "0.2",
+              "rulesVersion": "code-couleurs-1.0",
+              "secretLength": 4,
+              "maxAttempts": 10,
+              "allowDuplicates": true,
+              "colors": [
+                "rouge",
+                "bleu",
+                "vert",
+                "jaune",
+                "orange",
+                "violet"
+              ]
+            },
+            "after": {
+              "apiVersion": "0.2",
+              "rulesVersion": "code-couleurs-1.0",
+              "secretLength": 4,
+              "maxAttempts": 10,
+              "allowDuplicates": true,
+              "colors": [
+                "rouge",
+                "bleu",
+                "vert",
+                "jaune",
+                "orange",
+                "violet"
+              ]
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:33:54.816Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:00.472Z"
+    },
+    {
+      "suite": "api",
+      "id": "T01",
+      "title": "Exemple officiel du contrat",
+      "expected": "1 bien / 2 mal ; un essai, historique et état exacts.",
+      "oracle": "Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Imposer le secret puis proposer",
+          "observed": {
+            "secret": [
+              "rouge",
+              "bleu",
+              "vert",
+              "jaune"
+            ],
+            "guess": [
+              "rouge",
+              "vert",
+              "bleu",
+              "orange"
+            ],
+            "expected": {
+              "wellPlaced": 1,
+              "misplaced": 2
+            },
+            "obtained": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "vert",
+                    "bleu",
+                    "orange"
+                  ],
+                  "result": {
+                    "wellPlaced": 1,
+                    "misplaced": 2
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "vert",
+                "bleu",
+                "orange"
+              ],
+              "lastResult": {
+                "wellPlaced": 1,
+                "misplaced": 2
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:00.519Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:05.182Z"
+    },
+    {
+      "suite": "api",
+      "id": "T02",
+      "title": "Exemple officiel du contrat",
+      "expected": "0 bien / 2 mal ; un essai, historique et état exacts.",
+      "oracle": "Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Imposer le secret puis proposer",
+          "observed": {
+            "secret": [
+              "rouge",
+              "bleu",
+              "vert",
+              "jaune"
+            ],
+            "guess": [
+              "orange",
+              "violet",
+              "rouge",
+              "bleu"
+            ],
+            "expected": {
+              "wellPlaced": 0,
+              "misplaced": 2
+            },
+            "obtained": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "orange",
+                    "violet",
+                    "rouge",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 2
+                  }
+                }
+              ],
+              "lastGuess": [
+                "orange",
+                "violet",
+                "rouge",
+                "bleu"
+              ],
+              "lastResult": {
+                "wellPlaced": 0,
+                "misplaced": 2
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:05.222Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:09.476Z"
+    },
+    {
+      "suite": "api",
+      "id": "T03",
+      "title": "Exemple officiel du contrat",
+      "expected": "0 bien / 4 mal ; un essai, historique et état exacts.",
+      "oracle": "Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Imposer le secret puis proposer",
+          "observed": {
+            "secret": [
+              "rouge",
+              "bleu",
+              "vert",
+              "jaune"
+            ],
+            "guess": [
+              "bleu",
+              "rouge",
+              "jaune",
+              "vert"
+            ],
+            "expected": {
+              "wellPlaced": 0,
+              "misplaced": 4
+            },
+            "obtained": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "bleu",
+                    "rouge",
+                    "jaune",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 4
+                  }
+                }
+              ],
+              "lastGuess": [
+                "bleu",
+                "rouge",
+                "jaune",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 0,
+                "misplaced": 4
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:09.716Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:12.163Z"
+    },
+    {
+      "suite": "api",
+      "id": "T04",
+      "title": "Exemple officiel du contrat",
+      "expected": "2 bien / 2 mal ; un essai, historique et état exacts.",
+      "oracle": "Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Imposer le secret puis proposer",
+          "observed": {
+            "secret": [
+              "rouge",
+              "bleu",
+              "vert",
+              "jaune"
+            ],
+            "guess": [
+              "rouge",
+              "bleu",
+              "jaune",
+              "vert"
+            ],
+            "expected": {
+              "wellPlaced": 2,
+              "misplaced": 2
+            },
+            "obtained": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "bleu",
+                    "jaune",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 2,
+                    "misplaced": 2
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "bleu",
+                "jaune",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 2,
+                "misplaced": 2
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:12.233Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:16.654Z"
+    },
+    {
+      "suite": "api",
+      "id": "T05",
+      "title": "Exemple officiel du contrat",
+      "expected": "4 bien / 0 mal ; un essai, historique et état exacts.",
+      "oracle": "Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Imposer le secret puis proposer",
+          "observed": {
+            "secret": [
+              "rouge",
+              "bleu",
+              "vert",
+              "jaune"
+            ],
+            "guess": [
+              "rouge",
+              "bleu",
+              "vert",
+              "jaune"
+            ],
+            "expected": {
+              "wellPlaced": 4,
+              "misplaced": 0
+            },
+            "obtained": {
+              "status": "won",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "bleu",
+                    "vert",
+                    "jaune"
+                  ],
+                  "result": {
+                    "wellPlaced": 4,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "bleu",
+                "vert",
+                "jaune"
+              ],
+              "lastResult": {
+                "wellPlaced": 4,
+                "misplaced": 0
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:16.709Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:20.693Z"
+    },
+    {
+      "suite": "api",
+      "id": "T06",
+      "title": "Exemple officiel du contrat",
+      "expected": "2 bien / 0 mal ; un essai, historique et état exacts.",
+      "oracle": "Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Imposer le secret puis proposer",
+          "observed": {
+            "secret": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "vert"
+            ],
+            "guess": [
+              "rouge",
+              "rouge",
+              "rouge",
+              "rouge"
+            ],
+            "expected": {
+              "wellPlaced": 2,
+              "misplaced": 0
+            },
+            "obtained": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "rouge",
+                    "rouge",
+                    "rouge"
+                  ],
+                  "result": {
+                    "wellPlaced": 2,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "rouge",
+                "rouge",
+                "rouge"
+              ],
+              "lastResult": {
+                "wellPlaced": 2,
+                "misplaced": 0
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:21.204Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:24.971Z"
+    },
+    {
+      "suite": "api",
+      "id": "T07",
+      "title": "Exemple officiel du contrat",
+      "expected": "2 bien / 2 mal ; un essai, historique et état exacts.",
+      "oracle": "Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Imposer le secret puis proposer",
+          "observed": {
+            "secret": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "vert"
+            ],
+            "guess": [
+              "rouge",
+              "bleu",
+              "rouge",
+              "vert"
+            ],
+            "expected": {
+              "wellPlaced": 2,
+              "misplaced": 2
+            },
+            "obtained": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "bleu",
+                    "rouge",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 2,
+                    "misplaced": 2
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "bleu",
+                "rouge",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 2,
+                "misplaced": 2
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:25.130Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:30.146Z"
+    },
+    {
+      "suite": "api",
+      "id": "T08",
+      "title": "Exemple officiel du contrat",
+      "expected": "4 bien / 0 mal ; un essai, historique et état exacts.",
+      "oracle": "Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Imposer le secret puis proposer",
+          "observed": {
+            "secret": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "vert"
+            ],
+            "guess": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "vert"
+            ],
+            "expected": {
+              "wellPlaced": 4,
+              "misplaced": 0
+            },
+            "obtained": {
+              "status": "won",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "rouge",
+                    "bleu",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 4,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "rouge",
+                "bleu",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 4,
+                "misplaced": 0
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:30.270Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:35.037Z"
+    },
+    {
+      "suite": "api",
+      "id": "T09",
+      "title": "Exemple officiel du contrat",
+      "expected": "1 bien / 2 mal ; un essai, historique et état exacts.",
+      "oracle": "Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Imposer le secret puis proposer",
+          "observed": {
+            "secret": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "vert"
+            ],
+            "guess": [
+              "rouge",
+              "bleu",
+              "rouge",
+              "rouge"
+            ],
+            "expected": {
+              "wellPlaced": 1,
+              "misplaced": 2
+            },
+            "obtained": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "bleu",
+                    "rouge",
+                    "rouge"
+                  ],
+                  "result": {
+                    "wellPlaced": 1,
+                    "misplaced": 2
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "bleu",
+                "rouge",
+                "rouge"
+              ],
+              "lastResult": {
+                "wellPlaced": 1,
+                "misplaced": 2
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:35.084Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:37.914Z"
+    },
+    {
+      "suite": "api",
+      "id": "A04",
+      "title": "Refus et priorités de submitGuess",
+      "expected": "16 saisies invalides : priorité type, longueur, couleur ; aucun coup consommé ; une saisie valide efface lastError.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Essayer les types, tailles et noms invalides",
+          "observed": [
+            {
+              "input": 0,
+              "expected": "invalid-type",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-type",
+                  "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+                }
+              }
+            },
+            {
+              "input": 1,
+              "expected": "invalid-type",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-type",
+                  "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+                }
+              }
+            },
+            {
+              "input": 2,
+              "expected": "invalid-type",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-type",
+                  "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+                }
+              }
+            },
+            {
+              "input": 3,
+              "expected": "invalid-type",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-type",
+                  "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+                }
+              }
+            },
+            {
+              "input": 4,
+              "expected": "invalid-type",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-type",
+                  "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+                }
+              }
+            },
+            {
+              "input": 5,
+              "expected": "invalid-type",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-type",
+                  "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+                }
+              }
+            },
+            {
+              "input": 6,
+              "expected": "invalid-length",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 7,
+              "expected": "invalid-length",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 8,
+              "expected": "invalid-length",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 9,
+              "expected": "invalid-length",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 10,
+              "expected": "invalid-color",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-color",
+                  "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+                }
+              }
+            },
+            {
+              "input": 11,
+              "expected": "invalid-color",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-color",
+                  "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+                }
+              }
+            },
+            {
+              "input": 12,
+              "expected": "invalid-color",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-color",
+                  "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+                }
+              }
+            },
+            {
+              "input": 13,
+              "expected": "invalid-color",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-color",
+                  "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+                }
+              }
+            },
+            {
+              "input": 14,
+              "expected": "invalid-color",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-color",
+                  "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+                }
+              }
+            },
+            {
+              "input": 15,
+              "expected": "invalid-color",
+              "state": {
+                "status": "playing",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 2,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                },
+                "lastError": {
+                  "code": "invalid-color",
+                  "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "action": "Proposer quatre violets après refus",
+          "observed": {
+            "status": "playing",
+            "attempts": 2,
+            "history": [
+              {
+                "guess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "result": {
+                  "wellPlaced": 2,
+                  "misplaced": 0
+                }
+              },
+              {
+                "guess": [
+                  "violet",
+                  "violet",
+                  "violet",
+                  "violet"
+                ],
+                "result": {
+                  "wellPlaced": 0,
+                  "misplaced": 0
+                }
+              }
+            ],
+            "lastGuess": [
+              "violet",
+              "violet",
+              "violet",
+              "violet"
+            ],
+            "lastResult": {
+              "wellPlaced": 0,
+              "misplaced": 0
+            },
+            "lastError": null
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:37.955Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:42.300Z"
+    },
+    {
+      "suite": "api",
+      "id": "A05",
+      "title": "Démarrages invalides atomiques",
+      "expected": "Options d’abord, puis type/longueur/couleur ; Error codée rejetée, état complet et lastError préservés.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Douze démarrages invalides puis vérification du secret conservé",
+          "observed": [
+            {
+              "input": 0,
+              "expected": "invalid-options",
+              "error": {
+                "isError": true,
+                "code": "invalid-options",
+                "message": "Options invalides : seul un objet avec la clé secret est autorisé."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 1,
+              "expected": "invalid-options",
+              "error": {
+                "isError": true,
+                "code": "invalid-options",
+                "message": "Options invalides : seul un objet avec la clé secret est autorisé."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 2,
+              "expected": "invalid-options",
+              "error": {
+                "isError": true,
+                "code": "invalid-options",
+                "message": "Options invalides : seul un objet avec la clé secret est autorisé."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 3,
+              "expected": "invalid-options",
+              "error": {
+                "isError": true,
+                "code": "invalid-options",
+                "message": "Options invalides : seul un objet avec la clé secret est autorisé."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 4,
+              "expected": "invalid-options",
+              "error": {
+                "isError": true,
+                "code": "invalid-options",
+                "message": "Options invalides : seul un objet avec la clé secret est autorisé."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 5,
+              "expected": "invalid-options",
+              "error": {
+                "isError": true,
+                "code": "invalid-options",
+                "message": "Options invalides : seul un objet avec la clé secret est autorisé."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 6,
+              "expected": "invalid-type",
+              "error": {
+                "isError": true,
+                "code": "invalid-type",
+                "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 7,
+              "expected": "invalid-type",
+              "error": {
+                "isError": true,
+                "code": "invalid-type",
+                "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 8,
+              "expected": "invalid-type",
+              "error": {
+                "isError": true,
+                "code": "invalid-type",
+                "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 9,
+              "expected": "invalid-type",
+              "error": {
+                "isError": true,
+                "code": "invalid-type",
+                "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 10,
+              "expected": "invalid-length",
+              "error": {
+                "isError": true,
+                "code": "invalid-length",
+                "message": "Choisissez exactement quatre couleurs avant de valider."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            },
+            {
+              "input": 11,
+              "expected": "invalid-color",
+              "error": {
+                "isError": true,
+                "code": "invalid-color",
+                "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+              },
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": {
+                  "code": "invalid-length",
+                  "message": "Choisissez exactement quatre couleurs avant de valider."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:42.342Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:44.870Z"
+    },
+    {
+      "suite": "api",
+      "id": "A06",
+      "title": "Copies des entrées et des états",
+      "expected": "Modifier les tableaux fournis, états renvoyés et erreurs copiées ne change pas la partie.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Modifier les copies puis relire et gagner",
+          "observed": {
+            "before": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "bleu",
+                    "rouge",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 2,
+                    "misplaced": 2
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "bleu",
+                "rouge",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 2,
+                "misplaced": 2
+              },
+              "lastError": null
+            },
+            "after": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "bleu",
+                    "rouge",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 2,
+                    "misplaced": 2
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "bleu",
+                "rouge",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 2,
+                "misplaced": 2
+              },
+              "lastError": null
+            },
+            "errorBefore": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "bleu",
+                    "rouge",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 2,
+                    "misplaced": 2
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "bleu",
+                "rouge",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 2,
+                "misplaced": 2
+              },
+              "lastError": {
+                "code": "invalid-type",
+                "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+              }
+            },
+            "errorAfter": {
+              "status": "playing",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "bleu",
+                    "rouge",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 2,
+                    "misplaced": 2
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "bleu",
+                "rouge",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 2,
+                "misplaced": 2
+              },
+              "lastError": {
+                "code": "invalid-type",
+                "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+              }
+            },
+            "won": {
+              "status": "won",
+              "attempts": 2,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "bleu",
+                    "rouge",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 2,
+                    "misplaced": 2
+                  }
+                },
+                {
+                  "guess": [
+                    "rouge",
+                    "rouge",
+                    "bleu",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 4,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "rouge",
+                "bleu",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 4,
+                "misplaced": 0
+              },
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:44.908Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:49.069Z"
+    },
+    {
+      "suite": "api",
+      "id": "A07",
+      "title": "Getters sans effet de bord",
+      "expected": "Cent lectures ne modifient aucun champ, y compris une erreur existante.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Cent lectures",
+          "observed": {
+            "before": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": {
+                "code": "invalid-type",
+                "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+              }
+            },
+            "after": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": {
+                "code": "invalid-type",
+                "message": "Utilisez un tableau complet de noms de couleurs, sans élément absent."
+              }
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:49.108Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:53.819Z"
+    },
+    {
+      "suite": "api",
+      "id": "A08-won",
+      "title": "Victoire au dixième essai",
+      "expected": "Refus au neuvième sans consommer ; dix coups valides, état final et refus prioritaires après fin ; redémarrage possible.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Neuvième, dixième, refus après fin et remise à zéro",
+          "observed": {
+            "ninth": {
+              "status": "playing",
+              "attempts": 9,
+              "history": [
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "bleu",
+                "bleu",
+                "bleu",
+                "bleu"
+              ],
+              "lastResult": {
+                "wellPlaced": 0,
+                "misplaced": 0
+              },
+              "lastError": null
+            },
+            "end": {
+              "status": "won",
+              "attempts": 10,
+              "history": [
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "rouge",
+                    "rouge",
+                    "rouge",
+                    "rouge"
+                  ],
+                  "result": {
+                    "wellPlaced": 4,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "rouge",
+                "rouge",
+                "rouge"
+              ],
+              "lastResult": {
+                "wellPlaced": 4,
+                "misplaced": 0
+              },
+              "lastError": null
+            },
+            "reset": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:53.879Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:34:57.765Z"
+    },
+    {
+      "suite": "api",
+      "id": "A08-lost",
+      "title": "Défaite après dix essais",
+      "expected": "Refus au neuvième sans consommer ; dix coups valides, état final et refus prioritaires après fin ; redémarrage possible.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Neuvième, dixième, refus après fin et remise à zéro",
+          "observed": {
+            "ninth": {
+              "status": "playing",
+              "attempts": 9,
+              "history": [
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "bleu",
+                "bleu",
+                "bleu",
+                "bleu"
+              ],
+              "lastResult": {
+                "wellPlaced": 0,
+                "misplaced": 0
+              },
+              "lastError": null
+            },
+            "end": {
+              "status": "lost",
+              "attempts": 10,
+              "history": [
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                },
+                {
+                  "guess": [
+                    "bleu",
+                    "bleu",
+                    "bleu",
+                    "bleu"
+                  ],
+                  "result": {
+                    "wellPlaced": 0,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "bleu",
+                "bleu",
+                "bleu",
+                "bleu"
+              ],
+              "lastResult": {
+                "wellPlaced": 0,
+                "misplaced": 0
+              },
+              "lastError": null
+            },
+            "reset": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": null
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:34:57.811Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:35:02.320Z"
+    },
+    {
+      "suite": "api",
+      "id": "A09",
+      "title": "Formes de redémarrage aléatoire",
+      "expected": "startGame(), undefined et {} réinitialisent depuis playing, won et lost ; aucune exigence de code différent.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Neuf réinitialisations",
+          "observed": [
+            {
+              "from": "playing",
+              "mode": "omitted",
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": null
+              }
+            },
+            {
+              "from": "playing",
+              "mode": "undefined",
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": null
+              }
+            },
+            {
+              "from": "playing",
+              "mode": "empty",
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": null
+              }
+            },
+            {
+              "from": "won",
+              "mode": "omitted",
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": null
+              }
+            },
+            {
+              "from": "won",
+              "mode": "undefined",
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": null
+              }
+            },
+            {
+              "from": "won",
+              "mode": "empty",
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": null
+              }
+            },
+            {
+              "from": "lost",
+              "mode": "omitted",
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": null
+              }
+            },
+            {
+              "from": "lost",
+              "mode": "undefined",
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": null
+              }
+            },
+            {
+              "from": "lost",
+              "mode": "empty",
+              "state": {
+                "status": "playing",
+                "attempts": 0,
+                "history": [],
+                "lastGuess": null,
+                "lastResult": null,
+                "lastError": null
+              }
+            }
+          ]
+        }
+      ],
+      "startedAt": "2026-12-12T11:35:02.361Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:35:09.484Z"
+    },
+    {
+      "suite": "api",
+      "id": "A10",
+      "title": "Six couleurs, répétitions autorisées",
+      "expected": "Chaque couleur identique quatre fois est acceptée et permet de gagner sur le même secret.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Six parties monochromes",
+          "observed": [
+            {
+              "color": "rouge",
+              "state": {
+                "status": "won",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "rouge",
+                      "rouge",
+                      "rouge",
+                      "rouge"
+                    ],
+                    "result": {
+                      "wellPlaced": 4,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "rouge",
+                  "rouge",
+                  "rouge",
+                  "rouge"
+                ],
+                "lastResult": {
+                  "wellPlaced": 4,
+                  "misplaced": 0
+                },
+                "lastError": null
+              }
+            },
+            {
+              "color": "bleu",
+              "state": {
+                "status": "won",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "bleu",
+                      "bleu",
+                      "bleu",
+                      "bleu"
+                    ],
+                    "result": {
+                      "wellPlaced": 4,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "bleu",
+                  "bleu",
+                  "bleu",
+                  "bleu"
+                ],
+                "lastResult": {
+                  "wellPlaced": 4,
+                  "misplaced": 0
+                },
+                "lastError": null
+              }
+            },
+            {
+              "color": "vert",
+              "state": {
+                "status": "won",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "vert",
+                      "vert",
+                      "vert",
+                      "vert"
+                    ],
+                    "result": {
+                      "wellPlaced": 4,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "vert",
+                  "vert",
+                  "vert",
+                  "vert"
+                ],
+                "lastResult": {
+                  "wellPlaced": 4,
+                  "misplaced": 0
+                },
+                "lastError": null
+              }
+            },
+            {
+              "color": "jaune",
+              "state": {
+                "status": "won",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "jaune",
+                      "jaune",
+                      "jaune",
+                      "jaune"
+                    ],
+                    "result": {
+                      "wellPlaced": 4,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "jaune",
+                  "jaune",
+                  "jaune",
+                  "jaune"
+                ],
+                "lastResult": {
+                  "wellPlaced": 4,
+                  "misplaced": 0
+                },
+                "lastError": null
+              }
+            },
+            {
+              "color": "orange",
+              "state": {
+                "status": "won",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "orange",
+                      "orange",
+                      "orange",
+                      "orange"
+                    ],
+                    "result": {
+                      "wellPlaced": 4,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "orange",
+                  "orange",
+                  "orange",
+                  "orange"
+                ],
+                "lastResult": {
+                  "wellPlaced": 4,
+                  "misplaced": 0
+                },
+                "lastError": null
+              }
+            },
+            {
+              "color": "violet",
+              "state": {
+                "status": "won",
+                "attempts": 1,
+                "history": [
+                  {
+                    "guess": [
+                      "violet",
+                      "violet",
+                      "violet",
+                      "violet"
+                    ],
+                    "result": {
+                      "wellPlaced": 4,
+                      "misplaced": 0
+                    }
+                  }
+                ],
+                "lastGuess": [
+                  "violet",
+                  "violet",
+                  "violet",
+                  "violet"
+                ],
+                "lastResult": {
+                  "wellPlaced": 4,
+                  "misplaced": 0
+                },
+                "lastError": null
+              }
+            }
+          ]
+        }
+      ],
+      "startedAt": "2026-12-12T11:35:09.524Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:35:13.395Z"
+    },
+    {
+      "suite": "api",
+      "id": "A11-1",
+      "title": "1296 propositions sur un secret fixé",
+      "expected": "Toutes les 6⁴ propositions : score, état et unique ligne conformes à l’oracle ; nouveau départ avant chacune.",
+      "oracle": "Oracle par minimum des fréquences totales, moins les positions exactes. Exhaustif uniquement sur les propositions de CE secret ; deux secrets sur les 1296 possibles.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Comparer les 1296 codes en ordre lexicographique de la palette",
+          "observed": {
+            "secret": [
+              "rouge",
+              "bleu",
+              "vert",
+              "jaune"
+            ],
+            "compared": 1296,
+            "mismatches": []
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:35:13.438Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:35:33.424Z"
+    },
+    {
+      "suite": "api",
+      "id": "A11-2",
+      "title": "1296 propositions sur un secret fixé",
+      "expected": "Toutes les 6⁴ propositions : score, état et unique ligne conformes à l’oracle ; nouveau départ avant chacune.",
+      "oracle": "Oracle par minimum des fréquences totales, moins les positions exactes. Exhaustif uniquement sur les propositions de CE secret ; deux secrets sur les 1296 possibles.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Comparer les 1296 codes en ordre lexicographique de la palette",
+          "observed": {
+            "secret": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "vert"
+            ],
+            "compared": 1296,
+            "mismatches": []
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:35:33.484Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:35:47.922Z"
+    },
+    {
+      "suite": "api",
+      "id": "A12",
+      "title": "Tableaux indexés et propriétés remplacées",
+      "expected": "Les quatre valeurs indexées font foi ; une méthode some remplacée ne rend pas rose valide.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Remplacer itérateur puis some sur les paramètres",
+          "observed": {
+            "won": {
+              "status": "won",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "rouge",
+                    "bleu",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 4,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "rouge",
+                "bleu",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 4,
+                "misplaced": 0
+              },
+              "lastError": null
+            },
+            "refused": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": {
+                "code": "invalid-color",
+                "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+              }
+            }
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:35:47.969Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:35:51.784Z"
+    },
+    {
+      "suite": "api",
+      "id": "A13",
+      "title": "Rechargement sans partie conservée",
+      "expected": "Après un secret imposé et un essai, recharger en mode test redonne not-started et un historique vide.",
+      "oracle": "Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.",
+      "status": "reussi",
+      "steps": [
+        {
+          "action": "Recharger après un coup",
+          "observed": {
+            "status": "not-started",
+            "attempts": 0,
+            "history": [],
+            "lastGuess": null,
+            "lastResult": null,
+            "lastError": null
+          }
+        }
+      ],
+      "startedAt": "2026-12-12T11:35:51.863Z",
+      "observed": "Toutes les assertions prévues ont été observées ; voir les étapes.",
+      "finishedAt": "2026-12-12T11:35:56.966Z"
+    }
+  ],
+  "limitations": [
+    "Échantillonnage déterministe, pas de preuve de correction exhaustive du jeu.",
+    "Les contrôles API communs ne dépendent pas du DOM ; le lien avec l’écran relève de la suite UI.",
+    "L’adaptateur UI vise Code secret 0.4.0 ; un autre jeu peut nécessiter un autre adaptateur, sans changer les attentes API.",
+    "Souris, clavier et toucher mobile simulé dans Chrome ; aucun appareil physique piloté.",
+    "Secrets connus préparés via startGame ; les coups UI passent par les commandes visibles. U09 mélange volontairement un coup API et un coup UI pour vérifier leur synchronisation.",
+    "Ce rapport concerne uniquement cette URL ; les essais croisés demandent un rapport distinct pour chaque jeu et les mêmes sources de test.",
+    "Lecteur d’écran et autres navigateurs non contrôlés."
+  ],
+  "totals": {
+    "prevus": 24,
+    "lances": 24,
+    "reussis": 24,
+    "ecarts": 0,
+    "nonVerifies": 0
+  },
+  "displayedVersion": "v0.4.0 · PWA",
+  "finishedAt": "2026-12-12T11:36:07.557Z"
+}

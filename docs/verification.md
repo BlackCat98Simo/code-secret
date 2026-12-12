@@ -93,3 +93,9 @@ Le [rapport daté par URL](../testeur/rapports/code-secret-2026-12-12-v1-0-1/rap
 Exécution finale du 12 décembre 2026 : **24 contrôles API et 13 parcours UI réussis**, 37 lancés sur 37 prévus, aucun écart ni non-vérifié ; 2592 comparaisons de scores et 79 captures. Les cinq autocontrôles du testeur ont réussi, également depuis une copie isolée. Les empreintes des douze ressources du jeu sont inchangées. Les métadonnées du rapport indiquent les versions, horaires UTC et l’empreinte du testeur.
 
 Pour les commandes, l’explication des séries et le calcul des attendus, consulter le README du testeur. Aucun outil officiel enseignant n’est nécessaire ni fourni pour ces vérifications.
+
+## Tests API croisés du 12 décembre 2026
+
+Même suite 1.0.1, même empreinte et mêmes 24 contrôles sur les deux jeux : **Code secret 24 réussis ; Chromatique 23 réussis et un écart A12 ; aucun non-vérifié**. Les deux jeux réussissent T01–T09 et les 2592 comparaisons de scores. La sonde complémentaire confirme le `TypeError` de Chromatique avec un tableau à itérateur personnalisé ; le tableau ordinaire et le refus d’une couleur invalide avec `some` remplacé réussissent sur les deux URL.
+
+[Comparaison, rapports distincts, capture et reproduction](../testeur/rapports/croises-api-2026-12-12.md). Les sources du testeur et des jeux sont inchangées. Les résultats de cette suite API restent distincts de l’avis personnel de l’auteur, encore attendu pour le README, et ne constituent pas un test de l’interface de Chromatique.

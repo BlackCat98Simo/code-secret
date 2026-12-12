@@ -72,14 +72,16 @@ L'empreinte SHA-256 du testeur exécuté est `e3e7f72787c3af45494687706f9f85e58e
 
 Le rapport annonce **prévus, lancés, réussis, écarts et non vérifiés**. Tous les parcours sont enregistrés avant le lancement. Un échec d'assertion est un écart ; un délai, une navigation impossible ou une commande introuvable est non vérifié. Les autres parcours sont tentés dans des contextes neufs. Une interruption globale laisse les parcours non lancés dans le rapport. Le code de sortie vaut 1 en présence d'un écart ou d'un non-vérifié.
 
-Quand l'URL du camarade sera disponible, conserver les mêmes sources du testeur et lancer :
+Les tests croisés ont été exécutés le **12 décembre 2026** avec les mêmes sources 1.0.1 et la même empreinte : **24/24 réussis sur Code secret ; 23/24 sur Chromatique, un écart A12 et aucun non-vérifié**. Les deux rapports distincts et la sonde complémentaire sont reliés dans le [bilan comparatif](rapports/croises-api-2026-12-12.md). Le retour personnel de l'auteur sur le jeu du camarade reste à communiquer.
+
+Pour rejouer la même suite API sur les deux jeux en préservant les rapports existants :
 
 ```sh
-node run.cjs --url https://blackcat98simo.github.io/code-secret/ --suite api --out rapports/auteur-api-croise
-node run.cjs --url https://URL-DU-CAMARADE/ --suite api --out rapports/camarade-api-croise
+node run.cjs --url https://blackcat98simo.github.io/code-secret/ --suite api --out rapports/auteur-api-nouvel-essai
+node run.cjs --url https://dycms.github.io/chromatique/ --suite api --out rapports/chromatique-api-nouvel-essai
 ```
 
-Remplacer l'URL d'exemple. Transmettre le dossier de rapport correspondant au camarade et en discuter. Si le testeur change, rejouer la même version sur les deux jeux. Les métadonnées comportent une empreinte SHA-256 du testeur pour identifier les sources employées. Aucun test croisé n'est annoncé avant réception et essai de l'autre URL.
+Transmettre le dossier de rapport correspondant au camarade et en discuter. Si le testeur change, rejouer la même version sur les deux jeux. Les métadonnées comportent une empreinte SHA-256 du testeur pour identifier les sources employées. La publication des rapports ne remplace pas leur discussion avec le camarade.
 
 Pour le dépôt du prompt sur Cyberlearn, reprendre le message italien original de la tâche dans le chat : l'atelier demande le texte réellement envoyé, pas une traduction ou une reconstitution. Le partage sur Cyberlearn et la présentation orale du testeur ne sont pas automatisés ici. Aucune conversation n'est publiée dans ce projet.
 

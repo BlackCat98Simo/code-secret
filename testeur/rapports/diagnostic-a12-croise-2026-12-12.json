@@ -1,0 +1,251 @@
+{
+  "testerVersion": "1.0.1",
+  "kind": "Sonde complémentaire A12, distincte de la suite commune inchangée",
+  "startedAt": "2026-12-12T11:39:03.770Z",
+  "targets": [
+    {
+      "url": "https://blackcat98simo.github.io/code-secret/",
+      "cases": [
+        {
+          "id": "controle-ordinaire",
+          "expected": "won, 4 bien / 0 mal, 1 essai",
+          "obtained": {
+            "resolved": true,
+            "state": {
+              "status": "won",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "rouge",
+                    "bleu",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 4,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "rouge",
+                "bleu",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 4,
+                "misplaced": 0
+              },
+              "lastError": null
+            }
+          },
+          "status": "reussi"
+        },
+        {
+          "id": "iterateur-remplace",
+          "input": {
+            "indexed": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "vert"
+            ],
+            "iteratorYields": [
+              "violet"
+            ]
+          },
+          "expected": "startGame puis submitGuess résolus ; won, 4 bien / 0 mal, 1 essai",
+          "start": {
+            "resolved": true,
+            "state": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": null
+            }
+          },
+          "obtained": {
+            "resolved": true,
+            "state": {
+              "status": "won",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "rouge",
+                    "bleu",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 4,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "rouge",
+                "bleu",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 4,
+                "misplaced": 0
+              },
+              "lastError": null
+            }
+          },
+          "status": "reussi"
+        },
+        {
+          "id": "some-remplace",
+          "input": {
+            "indexed": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "rose"
+            ],
+            "someReturns": false
+          },
+          "expected": "Refus résolu invalid-color, 0 essai, historique vide",
+          "obtained": {
+            "resolved": true,
+            "state": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": {
+                "code": "invalid-color",
+                "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+              }
+            }
+          },
+          "status": "reussi"
+        }
+      ]
+    },
+    {
+      "url": "https://dycms.github.io/chromatique/",
+      "cases": [
+        {
+          "id": "controle-ordinaire",
+          "expected": "won, 4 bien / 0 mal, 1 essai",
+          "obtained": {
+            "resolved": true,
+            "state": {
+              "status": "won",
+              "attempts": 1,
+              "history": [
+                {
+                  "guess": [
+                    "rouge",
+                    "rouge",
+                    "bleu",
+                    "vert"
+                  ],
+                  "result": {
+                    "wellPlaced": 4,
+                    "misplaced": 0
+                  }
+                }
+              ],
+              "lastGuess": [
+                "rouge",
+                "rouge",
+                "bleu",
+                "vert"
+              ],
+              "lastResult": {
+                "wellPlaced": 4,
+                "misplaced": 0
+              },
+              "lastError": null
+            }
+          },
+          "status": "reussi"
+        },
+        {
+          "id": "iterateur-remplace",
+          "input": {
+            "indexed": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "vert"
+            ],
+            "iteratorYields": [
+              "violet"
+            ]
+          },
+          "expected": "startGame puis submitGuess résolus ; won, 4 bien / 0 mal, 1 essai",
+          "start": {
+            "resolved": true,
+            "state": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": null
+            }
+          },
+          "obtained": {
+            "resolved": false,
+            "error": {
+              "name": "TypeError",
+              "code": null,
+              "message": "Il faut quatre couleurs autorisées."
+            },
+            "state": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": null
+            }
+          },
+          "status": "ecart"
+        },
+        {
+          "id": "some-remplace",
+          "input": {
+            "indexed": [
+              "rouge",
+              "rouge",
+              "bleu",
+              "rose"
+            ],
+            "someReturns": false
+          },
+          "expected": "Refus résolu invalid-color, 0 essai, historique vide",
+          "obtained": {
+            "resolved": true,
+            "state": {
+              "status": "playing",
+              "attempts": 0,
+              "history": [],
+              "lastGuess": null,
+              "lastResult": null,
+              "lastError": {
+                "code": "invalid-color",
+                "message": "Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet."
+              }
+            }
+          },
+          "status": "reussi"
+        }
+      ]
+    }
+  ],
+  "browser": "158.0.8127.109",
+  "finishedAt": "2026-12-12T11:39:14.480Z"
+}

@@ -1,0 +1,2386 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Code secret — rapport de test</title><style>body{font:16px/1.6 system-ui;max-width:1050px;margin:auto;padding:24px;background:#f7f8f5;color:#193e36}h1{line-height:1.2}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border:1px solid #bbc7ba;text-align:left}details{background:white;border:1px solid #ccd4c5;padding:14px;margin:14px 0;border-radius:8px}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3ed;padding:12px;font-size:13px}img{max-width:375px;width:100%;height:auto;border:1px solid #bbb}section{border-top:1px solid #ddd;margin-top:18px}.reussi{color:#246136}.ecart{color:#a32626}.non-verifie{color:#805610}a{color:#145e7a}</style><h1>Code secret — rapport de test</h1><p><b>URL :</b> <a href="https://dycms.github.io/chromatique/">https://dycms.github.io/chromatique/</a><br><b>Date UTC :</b> 2026-12-12T11:33:26.892Z<br><b>Version déclarée :</b> non précisée · <b>Version affichée :</b> non relevée<br><b>Testeur :</b> 1.0.1 · SHA-256 e3e7f72787c3af45494687706f9f85e58e056bdcadf90001800d588acbad2e30<br><b>Environnement :</b> {&quot;os&quot;:&quot;win32&quot;,&quot;node&quot;:&quot;v24.22.3&quot;,&quot;browser&quot;:&quot;158.0.8127.109&quot;,&quot;headed&quot;:false,&quot;serviceWorkers&quot;:&quot;blocked&quot;,&quot;playwright&quot;:&quot;1.62.1&quot;,&quot;sharp&quot;:&quot;0.35.5&quot;}</p><table><tr><th>Suite</th><th>Prévus</th><th>Lancés</th><th>Réussis</th><th>Écarts</th><th>Non vérifiés</th></tr><tr><td>API</td><td>24</td><td>24</td><td>23</td><td>1</td><td>0</td></tr></table><p>Un écart contredit une assertion ; un délai, un navigateur bloqué ou une commande introuvable laisse le contrôle non vérifié. Les cas non lancés restent visibles. Aucun total ne garantit l'absence de défaut.</p><h2>Limites</h2><ul><li>Échantillonnage déterministe, pas de preuve de correction exhaustive du jeu.</li><li>Les contrôles API communs ne dépendent pas du DOM ; le lien avec l’écran relève de la suite UI.</li><li>L’adaptateur UI vise Code secret 0.4.0 ; un autre jeu peut nécessiter un autre adaptateur, sans changer les attentes API.</li><li>Souris, clavier et toucher mobile simulé dans Chrome ; aucun appareil physique piloté.</li><li>Secrets connus préparés via startGame ; les coups UI passent par les commandes visibles. U09 mélange volontairement un coup API et un coup UI pour vérifier leur synchronisation.</li><li>Ce rapport concerne uniquement cette URL ; les essais croisés demandent un rapport distinct pour chaque jeu et les mêmes sources de test.</li><li>Lecteur d’écran et autres navigateurs non contrôlés.</li></ul><p><a href="rapport.json">Données JSON complètes</a></p><h2>Parcours et preuves</h2><details id="A01"><summary><span class="reussi">reussi</span> · A01 · Exposition conditionnelle</summary><p><b>Attendu :</b> Objet absent sans test=1 et avec test=0 ; présent avec test=1, autres paramètres conservés.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Charger les trois modes</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;sansParametre&quot;: &quot;absent&quot;,
+  &quot;test0&quot;: &quot;absent&quot;,
+  &quot;test1&quot;: &quot;présent&quot;,
+  &quot;autresParametres&quot;: &quot;conservés&quot;
+}</pre></details></details><details id="A02"><summary><span class="reussi">reussi</span> · A02 · État initial et refus avant démarrage</summary><p><b>Attendu :</b> not-started, 0 essai, champs last nuls ; null refusé avec game-not-started, seule lastError change.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>submitGuess(null) avant startGame</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;status&quot;: &quot;not-started&quot;,
+  &quot;attempts&quot;: 0,
+  &quot;history&quot;: [],
+  &quot;lastGuess&quot;: null,
+  &quot;lastResult&quot;: null,
+  &quot;lastError&quot;: {
+    &quot;code&quot;: &quot;game-not-started&quot;,
+    &quot;message&quot;: &quot;Démarrez une nouvelle partie avant de proposer des couleurs.&quot;
+  }
+}</pre></details></details><details id="A03"><summary><span class="reussi">reussi</span> · A03 · Configuration et lectures synchrones</summary><p><b>Attendu :</b> Version 0.2, palette exacte, quatre positions, dix essais, répétitions ; copies indépendantes.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Lire puis modifier la copie de configuration</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;version&quot;: &quot;0.2&quot;,
+  &quot;original&quot;: {
+    &quot;apiVersion&quot;: &quot;0.2&quot;,
+    &quot;rulesVersion&quot;: &quot;code-couleurs-1.0&quot;,
+    &quot;secretLength&quot;: 4,
+    &quot;maxAttempts&quot;: 10,
+    &quot;allowDuplicates&quot;: true,
+    &quot;colors&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;vert&quot;,
+      &quot;jaune&quot;,
+      &quot;orange&quot;,
+      &quot;violet&quot;
+    ]
+  },
+  &quot;after&quot;: {
+    &quot;apiVersion&quot;: &quot;0.2&quot;,
+    &quot;rulesVersion&quot;: &quot;code-couleurs-1.0&quot;,
+    &quot;secretLength&quot;: 4,
+    &quot;maxAttempts&quot;: 10,
+    &quot;allowDuplicates&quot;: true,
+    &quot;colors&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;vert&quot;,
+      &quot;jaune&quot;,
+      &quot;orange&quot;,
+      &quot;violet&quot;
+    ]
+  }
+}</pre></details></details><details id="T01"><summary><span class="reussi">reussi</span> · T01 · Exemple officiel du contrat</summary><p><b>Attendu :</b> 1 bien / 2 mal ; un essai, historique et état exacts.</p><p><b>Oracle :</b> Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Imposer le secret puis proposer</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;,
+    &quot;jaune&quot;
+  ],
+  &quot;guess&quot;: [
+    &quot;rouge&quot;,
+    &quot;vert&quot;,
+    &quot;bleu&quot;,
+    &quot;orange&quot;
+  ],
+  &quot;expected&quot;: {
+    &quot;wellPlaced&quot;: 1,
+    &quot;misplaced&quot;: 2
+  },
+  &quot;obtained&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;vert&quot;,
+          &quot;bleu&quot;,
+          &quot;orange&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 1,
+          &quot;misplaced&quot;: 2
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;vert&quot;,
+      &quot;bleu&quot;,
+      &quot;orange&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 1,
+      &quot;misplaced&quot;: 2
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="T02"><summary><span class="reussi">reussi</span> · T02 · Exemple officiel du contrat</summary><p><b>Attendu :</b> 0 bien / 2 mal ; un essai, historique et état exacts.</p><p><b>Oracle :</b> Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Imposer le secret puis proposer</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;,
+    &quot;jaune&quot;
+  ],
+  &quot;guess&quot;: [
+    &quot;orange&quot;,
+    &quot;violet&quot;,
+    &quot;rouge&quot;,
+    &quot;bleu&quot;
+  ],
+  &quot;expected&quot;: {
+    &quot;wellPlaced&quot;: 0,
+    &quot;misplaced&quot;: 2
+  },
+  &quot;obtained&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;orange&quot;,
+          &quot;violet&quot;,
+          &quot;rouge&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 2
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;orange&quot;,
+      &quot;violet&quot;,
+      &quot;rouge&quot;,
+      &quot;bleu&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 0,
+      &quot;misplaced&quot;: 2
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="T03"><summary><span class="reussi">reussi</span> · T03 · Exemple officiel du contrat</summary><p><b>Attendu :</b> 0 bien / 4 mal ; un essai, historique et état exacts.</p><p><b>Oracle :</b> Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Imposer le secret puis proposer</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;,
+    &quot;jaune&quot;
+  ],
+  &quot;guess&quot;: [
+    &quot;bleu&quot;,
+    &quot;rouge&quot;,
+    &quot;jaune&quot;,
+    &quot;vert&quot;
+  ],
+  &quot;expected&quot;: {
+    &quot;wellPlaced&quot;: 0,
+    &quot;misplaced&quot;: 4
+  },
+  &quot;obtained&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;rouge&quot;,
+          &quot;jaune&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 4
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;bleu&quot;,
+      &quot;rouge&quot;,
+      &quot;jaune&quot;,
+      &quot;vert&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 0,
+      &quot;misplaced&quot;: 4
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="T04"><summary><span class="reussi">reussi</span> · T04 · Exemple officiel du contrat</summary><p><b>Attendu :</b> 2 bien / 2 mal ; un essai, historique et état exacts.</p><p><b>Oracle :</b> Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Imposer le secret puis proposer</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;,
+    &quot;jaune&quot;
+  ],
+  &quot;guess&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;jaune&quot;,
+    &quot;vert&quot;
+  ],
+  &quot;expected&quot;: {
+    &quot;wellPlaced&quot;: 2,
+    &quot;misplaced&quot;: 2
+  },
+  &quot;obtained&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;jaune&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 2,
+          &quot;misplaced&quot;: 2
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;jaune&quot;,
+      &quot;vert&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 2,
+      &quot;misplaced&quot;: 2
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="T05"><summary><span class="reussi">reussi</span> · T05 · Exemple officiel du contrat</summary><p><b>Attendu :</b> 4 bien / 0 mal ; un essai, historique et état exacts.</p><p><b>Oracle :</b> Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Imposer le secret puis proposer</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;,
+    &quot;jaune&quot;
+  ],
+  &quot;guess&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;,
+    &quot;jaune&quot;
+  ],
+  &quot;expected&quot;: {
+    &quot;wellPlaced&quot;: 4,
+    &quot;misplaced&quot;: 0
+  },
+  &quot;obtained&quot;: {
+    &quot;status&quot;: &quot;won&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;vert&quot;,
+          &quot;jaune&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 4,
+          &quot;misplaced&quot;: 0
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;vert&quot;,
+      &quot;jaune&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 4,
+      &quot;misplaced&quot;: 0
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="T06"><summary><span class="reussi">reussi</span> · T06 · Exemple officiel du contrat</summary><p><b>Attendu :</b> 2 bien / 0 mal ; un essai, historique et état exacts.</p><p><b>Oracle :</b> Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Imposer le secret puis proposer</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;
+  ],
+  &quot;guess&quot;: [
+    &quot;rouge&quot;,
+    &quot;rouge&quot;,
+    &quot;rouge&quot;,
+    &quot;rouge&quot;
+  ],
+  &quot;expected&quot;: {
+    &quot;wellPlaced&quot;: 2,
+    &quot;misplaced&quot;: 0
+  },
+  &quot;obtained&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;rouge&quot;,
+          &quot;rouge&quot;,
+          &quot;rouge&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 2,
+          &quot;misplaced&quot;: 0
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;rouge&quot;,
+      &quot;rouge&quot;,
+      &quot;rouge&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 2,
+      &quot;misplaced&quot;: 0
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="T07"><summary><span class="reussi">reussi</span> · T07 · Exemple officiel du contrat</summary><p><b>Attendu :</b> 2 bien / 2 mal ; un essai, historique et état exacts.</p><p><b>Oracle :</b> Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Imposer le secret puis proposer</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;
+  ],
+  &quot;guess&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;rouge&quot;,
+    &quot;vert&quot;
+  ],
+  &quot;expected&quot;: {
+    &quot;wellPlaced&quot;: 2,
+    &quot;misplaced&quot;: 2
+  },
+  &quot;obtained&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;rouge&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 2,
+          &quot;misplaced&quot;: 2
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;rouge&quot;,
+      &quot;vert&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 2,
+      &quot;misplaced&quot;: 2
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="T08"><summary><span class="reussi">reussi</span> · T08 · Exemple officiel du contrat</summary><p><b>Attendu :</b> 4 bien / 0 mal ; un essai, historique et état exacts.</p><p><b>Oracle :</b> Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Imposer le secret puis proposer</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;
+  ],
+  &quot;guess&quot;: [
+    &quot;rouge&quot;,
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;
+  ],
+  &quot;expected&quot;: {
+    &quot;wellPlaced&quot;: 4,
+    &quot;misplaced&quot;: 0
+  },
+  &quot;obtained&quot;: {
+    &quot;status&quot;: &quot;won&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 4,
+          &quot;misplaced&quot;: 0
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;vert&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 4,
+      &quot;misplaced&quot;: 0
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="T09"><summary><span class="reussi">reussi</span> · T09 · Exemple officiel du contrat</summary><p><b>Attendu :</b> 1 bien / 2 mal ; un essai, historique et état exacts.</p><p><b>Oracle :</b> Valeurs fixes T01–T09 du tableau officiel, indépendantes du programme testé.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Imposer le secret puis proposer</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;
+  ],
+  &quot;guess&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;rouge&quot;,
+    &quot;rouge&quot;
+  ],
+  &quot;expected&quot;: {
+    &quot;wellPlaced&quot;: 1,
+    &quot;misplaced&quot;: 2
+  },
+  &quot;obtained&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;rouge&quot;,
+          &quot;rouge&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 1,
+          &quot;misplaced&quot;: 2
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;rouge&quot;,
+      &quot;rouge&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 1,
+      &quot;misplaced&quot;: 2
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="A04"><summary><span class="reussi">reussi</span> · A04 · Refus et priorités de submitGuess</summary><p><b>Attendu :</b> 16 saisies invalides : priorité type, longueur, couleur ; aucun coup consommé ; une saisie valide efface lastError.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Essayer les types, tailles et noms invalides</summary><p><b>Obtenu :</b></p><pre>[
+  {
+    &quot;input&quot;: 0,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-type&quot;,
+        &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 1,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-type&quot;,
+        &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 2,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-type&quot;,
+        &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 3,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-type&quot;,
+        &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 4,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-type&quot;,
+        &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 5,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-type&quot;,
+        &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 6,
+    &quot;expected&quot;: &quot;invalid-length&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 7,
+    &quot;expected&quot;: &quot;invalid-length&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 8,
+    &quot;expected&quot;: &quot;invalid-length&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 9,
+    &quot;expected&quot;: &quot;invalid-length&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 10,
+    &quot;expected&quot;: &quot;invalid-color&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-color&quot;,
+        &quot;message&quot;: &quot;Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 11,
+    &quot;expected&quot;: &quot;invalid-color&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-color&quot;,
+        &quot;message&quot;: &quot;Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 12,
+    &quot;expected&quot;: &quot;invalid-color&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-color&quot;,
+        &quot;message&quot;: &quot;Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 13,
+    &quot;expected&quot;: &quot;invalid-color&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-color&quot;,
+        &quot;message&quot;: &quot;Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 14,
+    &quot;expected&quot;: &quot;invalid-color&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-color&quot;,
+        &quot;message&quot;: &quot;Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 15,
+    &quot;expected&quot;: &quot;invalid-color&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 2,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-color&quot;,
+        &quot;message&quot;: &quot;Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet.&quot;
+      }
+    }
+  }
+]</pre></details><details><summary>Proposer quatre violets après refus</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;status&quot;: &quot;playing&quot;,
+  &quot;attempts&quot;: 2,
+  &quot;history&quot;: [
+    {
+      &quot;guess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;result&quot;: {
+        &quot;wellPlaced&quot;: 2,
+        &quot;misplaced&quot;: 0
+      }
+    },
+    {
+      &quot;guess&quot;: [
+        &quot;violet&quot;,
+        &quot;violet&quot;,
+        &quot;violet&quot;,
+        &quot;violet&quot;
+      ],
+      &quot;result&quot;: {
+        &quot;wellPlaced&quot;: 0,
+        &quot;misplaced&quot;: 0
+      }
+    }
+  ],
+  &quot;lastGuess&quot;: [
+    &quot;violet&quot;,
+    &quot;violet&quot;,
+    &quot;violet&quot;,
+    &quot;violet&quot;
+  ],
+  &quot;lastResult&quot;: {
+    &quot;wellPlaced&quot;: 0,
+    &quot;misplaced&quot;: 0
+  },
+  &quot;lastError&quot;: null
+}</pre></details></details><details id="A05"><summary><span class="reussi">reussi</span> · A05 · Démarrages invalides atomiques</summary><p><b>Attendu :</b> Options d’abord, puis type/longueur/couleur ; Error codée rejetée, état complet et lastError préservés.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Douze démarrages invalides puis vérification du secret conservé</summary><p><b>Obtenu :</b></p><pre>[
+  {
+    &quot;input&quot;: 0,
+    &quot;expected&quot;: &quot;invalid-options&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-options&quot;,
+      &quot;message&quot;: &quot;Les options doivent être un objet contenant uniquement la clé secret.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 1,
+    &quot;expected&quot;: &quot;invalid-options&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-options&quot;,
+      &quot;message&quot;: &quot;Les options doivent être un objet contenant uniquement la clé secret.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 2,
+    &quot;expected&quot;: &quot;invalid-options&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-options&quot;,
+      &quot;message&quot;: &quot;Les options doivent être un objet contenant uniquement la clé secret.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 3,
+    &quot;expected&quot;: &quot;invalid-options&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-options&quot;,
+      &quot;message&quot;: &quot;Les options doivent être un objet contenant uniquement la clé secret.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 4,
+    &quot;expected&quot;: &quot;invalid-options&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-options&quot;,
+      &quot;message&quot;: &quot;Les options doivent être un objet contenant uniquement la clé secret.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 5,
+    &quot;expected&quot;: &quot;invalid-options&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-options&quot;,
+      &quot;message&quot;: &quot;Les options doivent être un objet contenant uniquement la clé secret.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 6,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-type&quot;,
+      &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 7,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-type&quot;,
+      &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 8,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-type&quot;,
+      &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 9,
+    &quot;expected&quot;: &quot;invalid-type&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-type&quot;,
+      &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 10,
+    &quot;expected&quot;: &quot;invalid-length&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-length&quot;,
+      &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  },
+  {
+    &quot;input&quot;: 11,
+    &quot;expected&quot;: &quot;invalid-color&quot;,
+    &quot;error&quot;: {
+      &quot;isError&quot;: true,
+      &quot;code&quot;: &quot;invalid-color&quot;,
+      &quot;message&quot;: &quot;Choisissez quatre couleurs autorisées : rouge, bleu, vert, jaune, orange ou violet.&quot;
+    },
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: {
+        &quot;code&quot;: &quot;invalid-length&quot;,
+        &quot;message&quot;: &quot;Choisissez exactement quatre couleurs.&quot;
+      }
+    }
+  }
+]</pre></details></details><details id="A06"><summary><span class="reussi">reussi</span> · A06 · Copies des entrées et des états</summary><p><b>Attendu :</b> Modifier les tableaux fournis, états renvoyés et erreurs copiées ne change pas la partie.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Modifier les copies puis relire et gagner</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;rouge&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 2,
+          &quot;misplaced&quot;: 2
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;rouge&quot;,
+      &quot;vert&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 2,
+      &quot;misplaced&quot;: 2
+    },
+    &quot;lastError&quot;: null
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;rouge&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 2,
+          &quot;misplaced&quot;: 2
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;rouge&quot;,
+      &quot;vert&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 2,
+      &quot;misplaced&quot;: 2
+    },
+    &quot;lastError&quot;: null
+  },
+  &quot;errorBefore&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;rouge&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 2,
+          &quot;misplaced&quot;: 2
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;rouge&quot;,
+      &quot;vert&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 2,
+      &quot;misplaced&quot;: 2
+    },
+    &quot;lastError&quot;: {
+      &quot;code&quot;: &quot;invalid-type&quot;,
+      &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+    }
+  },
+  &quot;errorAfter&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 1,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;rouge&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 2,
+          &quot;misplaced&quot;: 2
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;rouge&quot;,
+      &quot;vert&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 2,
+      &quot;misplaced&quot;: 2
+    },
+    &quot;lastError&quot;: {
+      &quot;code&quot;: &quot;invalid-type&quot;,
+      &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+    }
+  },
+  &quot;won&quot;: {
+    &quot;status&quot;: &quot;won&quot;,
+    &quot;attempts&quot;: 2,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;rouge&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 2,
+          &quot;misplaced&quot;: 2
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;rouge&quot;,
+          &quot;bleu&quot;,
+          &quot;vert&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 4,
+          &quot;misplaced&quot;: 0
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;rouge&quot;,
+      &quot;bleu&quot;,
+      &quot;vert&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 4,
+      &quot;misplaced&quot;: 0
+    },
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="A07"><summary><span class="reussi">reussi</span> · A07 · Getters sans effet de bord</summary><p><b>Attendu :</b> Cent lectures ne modifient aucun champ, y compris une erreur existante.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Cent lectures</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 0,
+    &quot;history&quot;: [],
+    &quot;lastGuess&quot;: null,
+    &quot;lastResult&quot;: null,
+    &quot;lastError&quot;: {
+      &quot;code&quot;: &quot;invalid-type&quot;,
+      &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+    }
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 0,
+    &quot;history&quot;: [],
+    &quot;lastGuess&quot;: null,
+    &quot;lastResult&quot;: null,
+    &quot;lastError&quot;: {
+      &quot;code&quot;: &quot;invalid-type&quot;,
+      &quot;message&quot;: &quot;La proposition doit être un tableau complet de chaînes de caractères.&quot;
+    }
+  }
+}</pre></details></details><details id="A08-won"><summary><span class="reussi">reussi</span> · A08-won · Victoire au dixième essai</summary><p><b>Attendu :</b> Refus au neuvième sans consommer ; dix coups valides, état final et refus prioritaires après fin ; redémarrage possible.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Neuvième, dixième, refus après fin et remise à zéro</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;ninth&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 9,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;bleu&quot;,
+      &quot;bleu&quot;,
+      &quot;bleu&quot;,
+      &quot;bleu&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 0,
+      &quot;misplaced&quot;: 0
+    },
+    &quot;lastError&quot;: null
+  },
+  &quot;end&quot;: {
+    &quot;status&quot;: &quot;won&quot;,
+    &quot;attempts&quot;: 10,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;rouge&quot;,
+          &quot;rouge&quot;,
+          &quot;rouge&quot;,
+          &quot;rouge&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 4,
+          &quot;misplaced&quot;: 0
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;rouge&quot;,
+      &quot;rouge&quot;,
+      &quot;rouge&quot;,
+      &quot;rouge&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 4,
+      &quot;misplaced&quot;: 0
+    },
+    &quot;lastError&quot;: null
+  },
+  &quot;reset&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 0,
+    &quot;history&quot;: [],
+    &quot;lastGuess&quot;: null,
+    &quot;lastResult&quot;: null,
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="A08-lost"><summary><span class="reussi">reussi</span> · A08-lost · Défaite après dix essais</summary><p><b>Attendu :</b> Refus au neuvième sans consommer ; dix coups valides, état final et refus prioritaires après fin ; redémarrage possible.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Neuvième, dixième, refus après fin et remise à zéro</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;ninth&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 9,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;bleu&quot;,
+      &quot;bleu&quot;,
+      &quot;bleu&quot;,
+      &quot;bleu&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 0,
+      &quot;misplaced&quot;: 0
+    },
+    &quot;lastError&quot;: null
+  },
+  &quot;end&quot;: {
+    &quot;status&quot;: &quot;lost&quot;,
+    &quot;attempts&quot;: 10,
+    &quot;history&quot;: [
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      },
+      {
+        &quot;guess&quot;: [
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;,
+          &quot;bleu&quot;
+        ],
+        &quot;result&quot;: {
+          &quot;wellPlaced&quot;: 0,
+          &quot;misplaced&quot;: 0
+        }
+      }
+    ],
+    &quot;lastGuess&quot;: [
+      &quot;bleu&quot;,
+      &quot;bleu&quot;,
+      &quot;bleu&quot;,
+      &quot;bleu&quot;
+    ],
+    &quot;lastResult&quot;: {
+      &quot;wellPlaced&quot;: 0,
+      &quot;misplaced&quot;: 0
+    },
+    &quot;lastError&quot;: null
+  },
+  &quot;reset&quot;: {
+    &quot;status&quot;: &quot;playing&quot;,
+    &quot;attempts&quot;: 0,
+    &quot;history&quot;: [],
+    &quot;lastGuess&quot;: null,
+    &quot;lastResult&quot;: null,
+    &quot;lastError&quot;: null
+  }
+}</pre></details></details><details id="A09"><summary><span class="reussi">reussi</span> · A09 · Formes de redémarrage aléatoire</summary><p><b>Attendu :</b> startGame(), undefined et {} réinitialisent depuis playing, won et lost ; aucune exigence de code différent.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Neuf réinitialisations</summary><p><b>Obtenu :</b></p><pre>[
+  {
+    &quot;from&quot;: &quot;playing&quot;,
+    &quot;mode&quot;: &quot;omitted&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;from&quot;: &quot;playing&quot;,
+    &quot;mode&quot;: &quot;undefined&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;from&quot;: &quot;playing&quot;,
+    &quot;mode&quot;: &quot;empty&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;from&quot;: &quot;won&quot;,
+    &quot;mode&quot;: &quot;omitted&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;from&quot;: &quot;won&quot;,
+    &quot;mode&quot;: &quot;undefined&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;from&quot;: &quot;won&quot;,
+    &quot;mode&quot;: &quot;empty&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;from&quot;: &quot;lost&quot;,
+    &quot;mode&quot;: &quot;omitted&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;from&quot;: &quot;lost&quot;,
+    &quot;mode&quot;: &quot;undefined&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;from&quot;: &quot;lost&quot;,
+    &quot;mode&quot;: &quot;empty&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;playing&quot;,
+      &quot;attempts&quot;: 0,
+      &quot;history&quot;: [],
+      &quot;lastGuess&quot;: null,
+      &quot;lastResult&quot;: null,
+      &quot;lastError&quot;: null
+    }
+  }
+]</pre></details></details><details id="A10"><summary><span class="reussi">reussi</span> · A10 · Six couleurs, répétitions autorisées</summary><p><b>Attendu :</b> Chaque couleur identique quatre fois est acceptée et permet de gagner sur le même secret.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Six parties monochromes</summary><p><b>Obtenu :</b></p><pre>[
+  {
+    &quot;color&quot;: &quot;rouge&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;won&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;,
+            &quot;rouge&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 4,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;,
+        &quot;rouge&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 4,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;color&quot;: &quot;bleu&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;won&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;bleu&quot;,
+            &quot;bleu&quot;,
+            &quot;bleu&quot;,
+            &quot;bleu&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 4,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;bleu&quot;,
+        &quot;bleu&quot;,
+        &quot;bleu&quot;,
+        &quot;bleu&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 4,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;color&quot;: &quot;vert&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;won&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;vert&quot;,
+            &quot;vert&quot;,
+            &quot;vert&quot;,
+            &quot;vert&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 4,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;vert&quot;,
+        &quot;vert&quot;,
+        &quot;vert&quot;,
+        &quot;vert&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 4,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;color&quot;: &quot;jaune&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;won&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;jaune&quot;,
+            &quot;jaune&quot;,
+            &quot;jaune&quot;,
+            &quot;jaune&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 4,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;jaune&quot;,
+        &quot;jaune&quot;,
+        &quot;jaune&quot;,
+        &quot;jaune&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 4,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;color&quot;: &quot;orange&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;won&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;orange&quot;,
+            &quot;orange&quot;,
+            &quot;orange&quot;,
+            &quot;orange&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 4,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;orange&quot;,
+        &quot;orange&quot;,
+        &quot;orange&quot;,
+        &quot;orange&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 4,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: null
+    }
+  },
+  {
+    &quot;color&quot;: &quot;violet&quot;,
+    &quot;state&quot;: {
+      &quot;status&quot;: &quot;won&quot;,
+      &quot;attempts&quot;: 1,
+      &quot;history&quot;: [
+        {
+          &quot;guess&quot;: [
+            &quot;violet&quot;,
+            &quot;violet&quot;,
+            &quot;violet&quot;,
+            &quot;violet&quot;
+          ],
+          &quot;result&quot;: {
+            &quot;wellPlaced&quot;: 4,
+            &quot;misplaced&quot;: 0
+          }
+        }
+      ],
+      &quot;lastGuess&quot;: [
+        &quot;violet&quot;,
+        &quot;violet&quot;,
+        &quot;violet&quot;,
+        &quot;violet&quot;
+      ],
+      &quot;lastResult&quot;: {
+        &quot;wellPlaced&quot;: 4,
+        &quot;misplaced&quot;: 0
+      },
+      &quot;lastError&quot;: null
+    }
+  }
+]</pre></details></details><details id="A11-1"><summary><span class="reussi">reussi</span> · A11-1 · 1296 propositions sur un secret fixé</summary><p><b>Attendu :</b> Toutes les 6⁴ propositions : score, état et unique ligne conformes à l’oracle ; nouveau départ avant chacune.</p><p><b>Oracle :</b> Oracle par minimum des fréquences totales, moins les positions exactes. Exhaustif uniquement sur les propositions de CE secret ; deux secrets sur les 1296 possibles.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Comparer les 1296 codes en ordre lexicographique de la palette</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;,
+    &quot;jaune&quot;
+  ],
+  &quot;compared&quot;: 1296,
+  &quot;mismatches&quot;: []
+}</pre></details></details><details id="A11-2"><summary><span class="reussi">reussi</span> · A11-2 · 1296 propositions sur un secret fixé</summary><p><b>Attendu :</b> Toutes les 6⁴ propositions : score, état et unique ligne conformes à l’oracle ; nouveau départ avant chacune.</p><p><b>Oracle :</b> Oracle par minimum des fréquences totales, moins les positions exactes. Exhaustif uniquement sur les propositions de CE secret ; deux secrets sur les 1296 possibles.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Comparer les 1296 codes en ordre lexicographique de la palette</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;secret&quot;: [
+    &quot;rouge&quot;,
+    &quot;rouge&quot;,
+    &quot;bleu&quot;,
+    &quot;vert&quot;
+  ],
+  &quot;compared&quot;: 1296,
+  &quot;mismatches&quot;: []
+}</pre></details></details><details id="A12"><summary><span class="ecart">ecart</span> · A12 · Tableaux indexés et propriétés remplacées</summary><p><b>Attendu :</b> Les quatre valeurs indexées font foi ; une méthode some remplacée ne rend pas rose valide.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> page.evaluate: TypeError: Il faut quatre couleurs autorisées.
+    at evaluate (https://dycms.github.io/chromatique/game.js:30:56)
+    at Object.submit (https://dycms.github.io/chromatique/game.js:92:22)
+    at Object.submitGuess (https://dycms.github.io/chromatique/game.js:121:38)
+    at eval (eval at evaluate (:311:30), &lt;anonymous&gt;:3:90)
+    at async &lt;anonymous&gt;:337:30</p><details><summary>Écran au moment du constat</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;status&quot;: &quot;ecart&quot;
+}</pre><a href="preuves/A12-interruption.png"><img loading="lazy" src="preuves/A12-interruption.png" alt="Preuve : Écran au moment du constat"></a></details><pre>{
+  &quot;type&quot;: &quot;Error&quot;,
+  &quot;runtimeErrors&quot;: []
+}</pre></details><details id="A13"><summary><span class="reussi">reussi</span> · A13 · Rechargement sans partie conservée</summary><p><b>Attendu :</b> Après un secret imposé et un essai, recharger en mode test redonne not-started et un historique vide.</p><p><b>Oracle :</b> Contrat API 0.2 : champs communs et transitions prescrites, sans sélecteur propre au jeu.</p><p><b>Obtenu :</b> Toutes les assertions prévues ont été observées ; voir les étapes.</p><details><summary>Recharger après un coup</summary><p><b>Obtenu :</b></p><pre>{
+  &quot;status&quot;: &quot;not-started&quot;,
+  &quot;attempts&quot;: 0,
+  &quot;history&quot;: [],
+  &quot;lastGuess&quot;: null,
+  &quot;lastResult&quot;: null,
+  &quot;lastError&quot;: null
+}</pre></details></details></html>
