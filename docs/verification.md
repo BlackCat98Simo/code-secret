@@ -83,3 +83,13 @@ Les nouveaux essais sur téléphone et le retour du camarade sont rapportés dan
 Version 0.4.0 : [attendus, avant/après, commandes et limites](colors-2026-12-12.md). Les anciens résultats et captures ci-dessus concernent leurs versions historiques.
 
 Le site publié au commit `254c448` a réussi 25 scénarios jeu/API, 8 contrôles couleur/ergonomie et 5 contrôles PWA. La suite navigateur locale et 6 contrôles PWA locaux ont également réussi. Le moteur reste inchangé. Le 12 décembre 2026, l’auteur confirme sur son Samsung Galaxy physique, en version 0.4.0 et en mode nuit, que le jaune et l’orange s’affichent correctement et que la sélection est plus confortable. Ce retour manuel est distinct des simulations et ne constitue pas un nouveau test du camarade.
+
+## Ateliers 7 et 8 : testeur autonome
+
+Le dossier [testeur](../testeur/README.md) forme un projet Node.js autonome, sans import du moteur du jeu. Les attentes API reposent sur le contrat 0.2 et sur un oracle indépendant par fréquences. Les parcours UI utilisent les commandes visibles ; les secrets déterministes sont préparés par l’API, sans remplacement du hasard ni du moteur. Un parcours normal sans API complète ces essais.
+
+Le [rapport daté par URL](../testeur/rapports/code-secret-2026-12-12-v1-0-1/rapport.html) présente les contrôles prévus, lancés, réussis, en écart et non vérifiés, avec les étapes et les preuves. La suite commune pourra être rejouée sur l’URL d’un camarade sans vérifier ses noms de fichiers ni lui imposer le DOM de ce jeu. L’adaptateur UI reste spécifique à Code secret 0.4.0.
+
+Exécution finale du 12 décembre 2026 : **24 contrôles API et 13 parcours UI réussis**, 37 lancés sur 37 prévus, aucun écart ni non-vérifié ; 2592 comparaisons de scores et 79 captures. Les cinq autocontrôles du testeur ont réussi, également depuis une copie isolée. Les empreintes des douze ressources du jeu sont inchangées. Les métadonnées du rapport indiquent les versions, horaires UTC et l’empreinte du testeur.
+
+Pour les commandes, l’explication des séries et le calcul des attendus, consulter le README du testeur. Aucun outil officiel enseignant n’est nécessaire ni fourni pour ces vérifications.

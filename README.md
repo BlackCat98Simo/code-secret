@@ -108,6 +108,14 @@ La comparaison porte aussi sur chaque proposition, ses indices et le compteur af
 
 Correction documentée : pour le secret rouge–rouge–bleu–vert et quatre rouges proposés, attendu **2 bien / 0 mal** ; le prototype donnait **2 / 2**, le moteur corrigé donne **2 / 0**. Les preuves avant/après et le cas reproductible sont conservés dans le guide de vérification.
 
+### Ateliers 7 et 8 : testeur autonome
+
+Le [projet testeur](testeur/README.md) est indépendant du moteur et peut être copié seul dans un autre dossier. Sa suite API commune se lance sur une URL ; son adaptateur d’interface pilote les commandes visibles de ce jeu avec Playwright. Le [rapport consultable avec captures et données JSON](https://blackcat98simo.github.io/code-secret/testeur/rapports/code-secret-2026-12-12-v1-0-1/rapport.html) conserve l’attendu, l’obtenu et les limites de chaque parcours.
+
+Le **12 décembre 2026**, sur la version publiée **0.4.0**, **24 contrôles API et 13 parcours UI réussis**, aucun écart ni contrôle non vérifié. Les tests API comprennent **2592 comparaisons de scores** sur deux secrets fixés. Les parcours UI conservent **79 captures**, dont les victoires au premier/dixième essai, la défaite au dixième et l’historique complet à 320/390/720 px ; le toucher est simulé à 375 px. Environnement : Windows, Chrome 158.0.8127.109, Playwright 1.62.1. Les **5 autocontrôles du testeur** ont aussi réussi, y compris après copie du projet dans un dossier isolé. Les fichiers du jeu restent inchangés.
+
+L’URL du camarade reste attendue pour les tests API croisés ; aucun résultat sur un autre jeu n’est annoncé. Restent aussi à effectuer par l’auteur : essayer son jeu et résumer son retour, partager sur Cyberlearn le prompt réellement envoyé et présenter un résultat et une limite du testeur. Les bonus de mutation sont exclus.
+
 ## Se repérer
 
 | Fichier | Rôle |
@@ -119,6 +127,7 @@ Correction documentée : pour le secret rouge–rouge–bleu–vert et quatre ro
 | [Guide PWA](docs/pwa.md) | Installation, QR code, mises à jour et preuves de tests |
 | [AGENTS.md](AGENTS.md) | Consignes durables pour travailler sur le projet |
 | [tests/](tests/) | Tests du moteur et du navigateur |
+| [testeur/](testeur/README.md) | Projet autonome des ateliers 7 et 8, rapports par URL et captures |
 | [Guide API](docs/api.md) | Accès avec `?test=1`, appels et erreurs |
 | [Vérifications](docs/verification.md) | Tests et correction avant/après |
 
@@ -126,6 +135,6 @@ Correction documentée : pour le secret rouge–rouge–bleu–vert et quatre ro
 
 Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les simulations mobiles Ecosia et Codex sont décrites ci-dessus. Installation et utilisation sur Samsung Galaxy ainsi que retour d’un camarade sont rapportés ci-dessus. L’auteur confirme les couleurs corrigées en mode nuit et une sélection plus confortable sur son téléphone avec la version 0.4.0. Restent à vérifier : le mode avion sur cet appareil, le scan réel du QR code et le lecteur d’écran. La PWA est préparée et ses critères techniques ont été contrôlés dans Chrome ; les fonctions disponibles varient selon le navigateur. Aucune sauvegarde de partie n’est fournie.
 
-Questions ouvertes : le camarade trouve-t-il également la nouvelle palette plus confortable ? L’API passera-t-elle l’outil enseignant sur la version publiée ? Pour J2 : recueillir ce nouveau retour, essayer le mode avion sur le téléphone et utiliser l’outil enseignant. La prise en compte d’AGENTS.md devra être contrôlée dans une nouvelle tâche ; sa seule présence ne garantit pas le résultat.
+Pour J2 : essayer le jeu d’un camarade et en résumer le résultat, compléter les tests API croisés lorsque son URL sera fournie, finaliser la documentation et le tag `final`, puis remettre les liens et la capsule individuelle de 4 à 5 minutes sur Cyberlearn. Aucun outil enseignant n’est fourni aux étudiants ; les tests documentés ici sont ceux du projet. Le mode avion sur le Samsung et un nouveau retour du camarade sur la palette restent des compléments possibles.
 
 Projet individuel maintenu dans le dépôt de **BlackCat98Simo**. Pour signaler un problème : [ouvrir une issue](https://github.com/BlackCat98Simo/code-secret/issues) avec les étapes, le résultat attendu, le résultat observé et la version utilisée, sans donnée privée. Aucun compte, paiement, service d’IA ou clé d’accès n’est intégré au jeu.

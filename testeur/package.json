@@ -1,0 +1,13 @@
+{
+  "name": "code-secret-testeur",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Projet autonome de vérification du contrat API 0.2 et des parcours visibles de Code secret",
+  "scripts": {
+    "test": "node --test self-test.cjs",
+    "api": "node run.cjs --suite api",
+    "ui": "node run.cjs --suite ui"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "playwright": "1.62.1", "sharp": "0.35.5" }
+}
