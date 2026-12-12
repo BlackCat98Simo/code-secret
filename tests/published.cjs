@@ -9,7 +9,7 @@ const expectedAssets = JSON.parse(fs.readFileSync(process.env.DEPLOYMENT_MANIFES
 const reportPath = process.env.REPORT_PATH || 'docs/tests-pages.json';
 const report = {
   url: baseURL, startedAt: new Date().toISOString(), timezone: 'Europe/Zurich',
-  codeVersion: '0.2.0', repositoryCommit: expectedAssets.commit, tag: 'jalon-1',
+  codeVersion: expectedAssets.codeVersion || '0.2.0', repositoryCommit: expectedAssets.commit, tag: 'jalon-1',
   tagCommit: expectedAssets.tagCommit, environment: { os: process.platform, browser: null, runner: 'Playwright', freshContext: true, serviceWorkers: 'blocked' },
   checks: [], assets: [], runtimeErrors: [], failedRequests: [], httpErrors: [], consoleErrors: [],
   limitations: ['Outil officiel enseignant non utilisé', 'Pas de téléphone physique ni de lecteur d’écran', 'Largeurs mobiles simulées, pas de validation tactile réelle']
@@ -67,7 +67,7 @@ let browser;
     assert.equal(await page.locator('#secret, #reveal').count(), 0);
     JSON.parse(JSON.stringify(s));
   }
-  await check('P01-assets', 'HTTP 200 et contenu des quatre fichiers identique au manifeste du dépôt', async () => {
+  await check('P01-assets', 'HTTP 200 et contenu des ressources identique au manifeste du dépôt', async () => {
     for (const asset of expectedAssets.assets) {
       const response = await context.request.get(new URL(asset.path, baseURL).href, { headers: { 'Cache-Control': 'no-cache' } });
       assert.equal(response.status(), 200, asset.path);
@@ -76,7 +76,7 @@ let browser;
       report.assets.push({ path: asset.path, status: response.status(), gitBlobSha, expected: asset.sha });
       assert.equal(gitBlobSha, asset.sha, asset.path);
     }
-    return '4/4 fichiers identiques : index.html, style.css, game.js, app.js';
+    return `${report.assets.length}/${expectedAssets.assets.length} ressources identiques au manifeste du dépôt`;
   });
   await check('P02-jeu-normal', 'Partie immédiate, API absente, trois couleurs refusées puis quatre acceptées', async () => {
     assert.equal((await page.goto(baseURL)).status(), 200);

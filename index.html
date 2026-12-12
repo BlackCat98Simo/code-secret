@@ -4,14 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183d36">
+  <meta name="apple-mobile-web-app-title" content="Code secret">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <title>Code secret — À vous de déduire</title>
   <link rel="stylesheet" href="style.css">
   <script src="game.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="pwa.js" defer></script>
 </head>
 <body>
   <main>
-    <header><a class="brand" href="./">ATELIER / JEUX DE LOGIQUE</a><span class="version">JALON 1 · v0.2.0</span></header>
+    <header><a class="brand" href="./">ATELIER / JEUX DE LOGIQUE</a><span class="version">v0.3.0 · PWA</span></header>
+    <section id="update-notice" class="update-notice" aria-label="Mise à jour disponible" hidden><p>Une nouvelle version est prête. Actualiser recommencera la partie en cours.</p><button id="apply-update" class="secondary" type="button">Actualiser le jeu</button></section>
     <section class="intro"><p class="eyebrow">QUATRE COULEURS. UNE SEULE COMBINAISON.</p><h1>Code <em>secret.</em></h1><p>Observez les indices. Affinez votre intuition.<br>Vous avez dix essais pour percer le code.</p></section>
     <div class="layout">
       <section class="play card" aria-labelledby="play-title">
@@ -35,6 +41,7 @@
           <p class="hint">Chaque pion compte une seule fois : les bien placés d’abord, puis les mal placés parmi les pions restants.</p>
           <h3>Les six couleurs</h3><div id="palette" class="palette"></div>
           <details><summary>Clavier et règles de fin</summary><p>Tab pour parcourir les commandes, flèches pour choisir une couleur, Entrée pour valider. Sur téléphone, touchez les listes de couleurs.</p><p>Une proposition incomplète est refusée sans perdre d’essai. Quatre bien placées donnent la victoire, même au dixième essai. Sinon, après dix essais, la partie est perdue. Les propositions sont ensuite bloquées. Le code reste caché, conformément au contrat de test 0.2.</p><p>« Nouvelle partie » tire un nouveau code et efface l’historique. Le hasard peut choisir le même code.</p></details>
+          <details id="installation"><summary>Installer le jeu</summary><p>Gardez Code secret sur votre écran d’accueil, avec son icône à quatre couleurs. L’installation est facultative : le lien fonctionne aussi dans le navigateur.</p><button id="install-app" type="button" class="secondary" hidden>Installer Code secret</button><p><strong>Android :</strong> dans un navigateur compatible, ouvrez le menu puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p><p><strong>iPhone / iPad :</strong> ouvrez le menu Partager, puis « Sur l’écran d’accueil ». Si cette option manque, essayez Safari.</p><p><strong>Ordinateur :</strong> dans Chrome ou Edge, utilisez l’icône d’installation de la barre d’adresse ou le menu du navigateur. Les options varient selon votre navigateur.</p><p id="pwa-status" role="status" aria-live="polite">Le hors-ligne sera disponible après un premier chargement complet en ligne. La partie en cours n’est pas sauvegardée.</p></details>
         </section>
         <p class="side-note">Un jeu solo inspiré du Mastermind.<br>Sans compte. Sans installation. Juste vous et le code.</p>
       </aside>

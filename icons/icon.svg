@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Code secret : quatre pions de couleur</title>
+  <path fill="#183d36" d="M0 0h512v512H0z"/>
+  <g stroke="#ffffff" stroke-opacity=".2" stroke-width="4">
+    <circle cx="176" cy="176" r="62" fill="#ba3d46"/>
+    <circle cx="336" cy="176" r="62" fill="#356ca5"/>
+    <circle cx="176" cy="336" r="62" fill="#367a56"/>
+    <circle cx="336" cy="336" r="62" fill="#edcc51"/>
+  </g>
+</svg>
