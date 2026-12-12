@@ -1,5 +1,5 @@
 /* Incrémenter ce nom à chaque modification d’un fichier du jeu précaché. */
-const CACHE_NAME = 'code-secret-shell-v0.3.0';
+const CACHE_NAME = 'code-secret-shell-v0.4.0';
 const CACHE_PREFIX = 'code-secret-shell-';
 const ROOT = new URL('./', self.location.href);
 const FILES = [

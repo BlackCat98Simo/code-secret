@@ -4,7 +4,7 @@ Jeu solo de déduction inspiré du Mastermind, réalisé avec Codex dans le cadr
 
 ## État actuel
 
-- **Disponible :** version **0.3.0**, jeu en ligne et local, historique, commandes au clavier, API commune de test **0.2** et préparation PWA avec icône, hors-ligne et mises à jour contrôlées.
+- **Disponible :** version **0.4.0**, jeu en ligne et local, historique, commandes au clavier, API commune de test **0.2** et préparation PWA avec icône, hors-ligne et mises à jour contrôlées.
 - **Jouer en ligne :** [Code secret sur GitHub Pages](https://blackcat98simo.github.io/code-secret/).
 - **Dépôt :** [BlackCat98Simo/code-secret](https://github.com/BlackCat98Simo/code-secret). Le moteur courant vérifié correspond au [commit ecfdbbb](https://github.com/BlackCat98Simo/code-secret/commit/ecfdbbb186e5aa11064e6973f6621983ae120fb2), après intégration de la correction API locale.
 - **Version J1 publiée :** [tag jalon-1](https://github.com/BlackCat98Simo/code-secret/tree/jalon-1), sur le [commit ccd7755](https://github.com/BlackCat98Simo/code-secret/commit/ccd7755bce00a63ef0d1829450cef511c5d2d84d). Ce tag conserve la version remise ; les mises à jour de documentation sur `main` ne le déplacent pas.
@@ -16,10 +16,10 @@ Aucune installation pour jouer : ouvrez [l’application publiée](https://black
 Pour jouer localement, téléchargez le dépôt avec **Code > Download ZIP**, extrayez tout le dossier, puis ouvrez [index.html](index.html). Gardez les fichiers du dossier ensemble. Le démarrage local a été vérifié dans Chrome sur Windows.
 
 1. Une partie aléatoire démarre : quatre positions à choisir, compteur **Essai 1 / 10**, historique vide.
-2. Choisissez une couleur dans chacune des quatre listes, puis cliquez sur **Valider la proposition**. Les choix restent modifiables avant validation.
+2. Touchez les boutons colorés pour remplir les quatre positions. La position active est encadrée ; le remplissage passe à la première position encore vide. Pour corriger, touchez une position puis sa nouvelle couleur. Cliquez ensuite sur **Valider la proposition**.
 3. Lisez les deux nombres, **bien placées** et **mal placées**, puis ajustez votre proposition. **Nouvelle partie** efface les essais et tire un code.
 
-Clavier : Tab pour parcourir les commandes, flèches pour les listes, Entrée pour valider. Les noms et lettres accompagnent les couleurs. Exemple : choisir trois couleurs puis valider doit afficher un refus, sans modifier le compteur ni l’historique ; compléter la quatrième permet de compter un essai.
+Clavier : Tab pour parcourir les positions, les six couleurs et la validation ; Entrée ou Espace pour activer un bouton. Les noms et lettres accompagnent les couleurs. Exemple : choisir trois couleurs puis valider doit afficher un refus, sans modifier le compteur ni l’historique ; compléter la quatrième permet de compter un essai.
 
 ## Installer le jeu et l’ouvrir depuis un téléphone
 
@@ -29,7 +29,7 @@ Ce QR code ouvre l’adresse publique normale, sans `?test=1`. Scannez-le avec v
 
 ![QR code vers le jeu publié](docs/images/qr-code-secret.png)
 
-Après un premier chargement complet en ligne, le jeu peut être rouvert hors connexion. Une nouvelle partie démarre : la partie précédente n’est pas sauvegardée. Une mise à jour prête est signalée ; l’actualisation attend votre clic et recommence la partie. L’installation sur un appareil physique et le lancement depuis son icône restent à essayer.
+Après un premier chargement complet en ligne, le jeu peut être rouvert hors connexion. Une nouvelle partie démarre : la partie précédente n’est pas sauvegardée. Une mise à jour prête est signalée ; l’actualisation attend votre clic et recommence la partie. L’auteur a installé et utilisé le jeu sur son Samsung Galaxy. La réouverture en mode avion sur cet appareil reste à vérifier.
 
 ## Règles et sources
 
@@ -39,7 +39,7 @@ Références fournies dans le cours : *Projet — Code secret en couleurs, inspi
 
 ## Choix fait avec Codex
 
-Le moteur et l’affichage sont séparés, mais l’interface et l’API utilisent **la même partie** : les tests peuvent ainsi contrôler ce que voit le joueur. Les listes natives, les noms et les lettres facilitent le choix au clavier et l’identification des couleurs. Ces choix d’interface sont distincts des règles du jeu.
+Le moteur et l’affichage sont séparés, mais l’interface et l’API utilisent **la même partie** : les tests peuvent ainsi contrôler ce que voit le joueur. La palette de six boutons montre directement les couleurs, leurs noms et leurs lettres. Quatre boutons permettent de choisir la position à modifier. Tous sont accessibles au clavier et au toucher. Ces choix d’interface sont distincts des règles du jeu.
 
 ## Vérifier
 
@@ -77,6 +77,18 @@ Version publiée **0.3.0**, [commit 3cfdd70](https://github.com/BlackCat98Simo/c
 
 Test demandé page 18 : secret **rouge–rouge–bleu–vert**, proposition API **rouge–rouge–rouge–rouge** ; attendu et obtenu **2 bien placées, 0 mal placée, 1 essai utilisé**. L’écran affiche le même coup, les mêmes indices, **Essai 2 / 10** et **9 restants**. Ce cas a aussi réussi hors connexion. [Détail des consignes, résultats, preuves et étapes manuelles restantes](docs/pwa.md).
 
+### Retour d’un camarade et essai sur Samsung Galaxy — 12 décembre 2026
+
+L’auteur a fait tester le jeu à un camarade de classe. Son retour : **la sélection est peu ergonomique, car les listes déroulantes affichent seulement les noms, sans montrer la couleur des options**. En réponse, la version **0.4.0** remplace les listes par **six boutons avec un pion coloré, son nom et sa lettre**. Le remplissage avance vers les positions vides ; toucher une des quatre positions permet de la corriger. Les commandes restent utilisables au clavier et mesurent au moins 44 px sur le parcours mobile contrôlé.
+
+L’installation et l’utilisation sur un **Samsung Galaxy physique** sont rapportées par l’auteur. En mode nuit, il a observé un jaune devenu marron et un orange devenu rouge. Les pions sont désormais dessinés dans un canvas, avec des teintes explicites et un orange plus vif ; la page demande également au navigateur de conserver son thème clair pour éviter une recoloration automatique. Cette protection concerne la palette, la proposition et l’historique.
+
+**Vérifications locales de la version 0.4.0 :** suite interface/API réussie, sélection tactile simulée, correction d’une position, saisie incomplète refusée sans essai, victoire et historique concordants. Les pixels jaunes et orange restent identiques en thème clair, sombre et avec l’assombrissement automatique de Chrome. Aucun débordement à 320/375/390/720 px. [Rapport couleur et ergonomie](docs/colors-local-2026-12-12.json).
+
+La déformation des couleurs signalée sur Samsung n’a pas été reproduite dans Chrome avant correction. **Le résultat en mode nuit sur le Samsung reste à reconfirmer par l’auteur** : la simulation Chrome ne reproduit pas tous les filtres d’un navigateur ou le confort visuel de l’écran. [Attendus, preuves avant/après et procédure](docs/colors-2026-12-12.md).
+
+![Sélecteur visuel et historique à 375 px, version 0.4.0](docs/images/colors-after-375.png)
+
 ### Vérification initiale sur GitHub Pages du 20 novembre 2026
 
 Le **20 novembre 2026**, **24 scénarios automatisés réussis, aucun échec**, sur [le site publié](https://blackcat98simo.github.io/code-secret/), avec Chrome **157.0.8103.79** sur Windows, piloté par Playwright dans un contexte neuf, sans cache préalable et avec les service workers bloqués. Version **0.2.0**, publication correspondant au [commit 5513df4](https://github.com/BlackCat98Simo/code-secret/commit/5513df463a1fddce4b487c6df2ecb7029119d561) ; les quatre fichiers du jeu sont identiques à ceux du tag `jalon-1`.
@@ -110,8 +122,8 @@ Correction documentée : pour le secret rouge–rouge–bleu–vert et quatre ro
 
 ## Limites, questions ouvertes et reprise
 
-Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les simulations mobiles Ecosia et Codex sont décrites ci-dessus. Téléphone réel, installation depuis une icône sur un appareil physique, scan réel du QR code, lecteur d’écran et relecture par un camarade restent à vérifier. La PWA est préparée et ses critères techniques ont été contrôlés dans Chrome ; les fonctions disponibles varient selon le navigateur. Aucune sauvegarde de partie n’est fournie.
+Le jeu et l’API sont vérifiés localement et sur GitHub Pages avec les tests du projet ; l’outil officiel de l’enseignant n’a pas été utilisé. Les simulations mobiles Ecosia et Codex sont décrites ci-dessus. Installation et utilisation sur Samsung Galaxy ainsi que retour d’un camarade sont rapportés ci-dessus. Restent à vérifier : les couleurs après correction en mode nuit sur ce téléphone, le mode avion sur cet appareil, le scan réel du QR code et le lecteur d’écran. La PWA est préparée et ses critères techniques ont été contrôlés dans Chrome ; les fonctions disponibles varient selon le navigateur. Aucune sauvegarde de partie n’est fournie.
 
-Questions ouvertes : l’interface reste-t-elle confortable sur un vrai téléphone ? L’API passera-t-elle l’outil enseignant sur la version publiée ? Pour J2 : compléter ces deux vérifications et recueillir le retour d’un camarade. La prise en compte d’AGENTS.md devra être contrôlée dans une nouvelle tâche ; sa seule présence ne garantit pas le résultat.
+Questions ouvertes : l’interface reste-t-elle confortable sur un vrai téléphone ? L’API passera-t-elle l’outil enseignant sur la version publiée ? Pour J2 : reconfirmer les couleurs corrigées sur Samsung, recueillir un nouveau retour sur la palette et essayer l’outil enseignant. La prise en compte d’AGENTS.md devra être contrôlée dans une nouvelle tâche ; sa seule présence ne garantit pas le résultat.
 
 Projet individuel maintenu dans le dépôt de **BlackCat98Simo**. Pour signaler un problème : [ouvrir une issue](https://github.com/BlackCat98Simo/code-secret/issues) avec les étapes, le résultat attendu, le résultat observé et la version utilisée, sans donnée privée. Aucun compte, paiement, service d’IA ou clé d’accès n’est intégré au jeu.

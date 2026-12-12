@@ -5,26 +5,60 @@ const testMode = new URLSearchParams(window.location.search).get('test') === '1'
 const $ = id => document.getElementById(id);
 const labels = ['Rouge', 'Bleu', 'Vert', 'Jaune', 'Orange', 'Violet'];
 const symbols = ['R', 'B', 'V', 'J', 'O', 'Vi'];
+const inks = ['#ba3d46', '#356ca5', '#367a56', '#edcc51', '#f29b38', '#865ca0'];
 function peg(color) {
   const span = document.createElement('span');
   const index = CodeSecret.PALETTE.indexOf(color);
   span.className = `swatch ${color || ''}`;
-  span.textContent = index < 0 ? '?' : symbols[index];
+  if (index < 0) span.textContent = '?';
+  else {
+    // Rasteriser le pion évite la transformation des fonds CSS par le mode nuit.
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 108; canvas.setAttribute('aria-hidden', 'true');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = inks[index]; ctx.beginPath(); ctx.arc(54, 54, 53, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = index === 3 || index === 4 ? '#342308' : '#ffffff';
+    ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(symbols[index], 54, 56); span.append(canvas);
+  }
   span.setAttribute('aria-label', index < 0 ? 'À choisir' : labels[index]);
   span.title = index < 0 ? 'À choisir' : labels[index];
   return span;
 }
-const selects = CodeSecret.PALETTE.slice(0, 4).map((_, i) => {
-  const label = document.createElement('label'); label.className = 'choice';
-  const text = document.createElement('span'); text.className = 'position'; text.textContent = `POSITION ${i + 1}`;
-  const preview = document.createElement('span'); preview.setAttribute('aria-hidden', 'true'); preview.append(peg());
-  const select = document.createElement('select'); select.setAttribute('aria-label', `Couleur en position ${i + 1}`);
-  select.add(new Option('Choisir…', ''));
-  CodeSecret.PALETTE.forEach((color, index) => select.add(new Option(labels[index], color)));
-  select.addEventListener('change', () => preview.replaceChildren(peg(select.value)));
-  label.append(text, preview, select); $('choices').append(label);
-  return select;
+const draft = Array(4).fill('');
+let activePosition = 0;
+const positions = draft.map((_, i) => {
+  const button = document.createElement('button'); button.type = 'button'; button.className = 'choice';
+  button.addEventListener('click', () => { activePosition = i; renderPicker(); });
+  $('choices').append(button); return button;
 });
+const colorButtons = CodeSecret.PALETTE.map((color, i) => {
+  const button = document.createElement('button'); button.type = 'button'; button.className = 'color-option';
+  button.dataset.color = color;
+  const sample = peg(color); sample.setAttribute('aria-hidden', 'true');
+  button.append(sample, document.createTextNode(labels[i]));
+  button.addEventListener('click', () => {
+    draft[activePosition] = color;
+    // Avancer seulement pendant le remplissage ; une correction garde sa position.
+    if (draft.includes('')) activePosition = draft.indexOf('');
+    renderPicker();
+  });
+  $('color-options').append(button); return button;
+});
+function renderPicker() {
+  positions.forEach((button, i) => {
+    const index = CodeSecret.PALETTE.indexOf(draft[i]);
+    const name = index < 0 ? 'À choisir' : labels[index];
+    const position = document.createElement('span'); position.className = 'position'; position.textContent = `POSITION ${i + 1}`;
+    const sample = peg(draft[i]); sample.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span'); label.className = 'choice-name'; label.textContent = name;
+    button.replaceChildren(position, sample, label);
+    button.dataset.color = draft[i]; button.setAttribute('aria-label', `Position ${i + 1} : ${name}`);
+    button.setAttribute('aria-pressed', String(i === activePosition));
+  });
+  $('picker-help').textContent = `Choisissez la couleur de la position ${activePosition + 1}.`;
+  colorButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(draft[activePosition] === CodeSecret.PALETTE[i])));
+}
 CodeSecret.PALETTE.forEach((color, i) => {
   const item = document.createElement('span'); item.className = 'palette-item';
   item.append(peg(color), document.createTextNode(labels[i])); $('palette').append(item);
@@ -36,7 +70,9 @@ function render() {
   const remaining = 10 - state.attempts;
   $('counter').textContent = unstarted ? 'À démarrer' : ended ? (state.status === 'won' ? 'Code trouvé !' : 'Partie terminée') : `Essai ${state.attempts + 1} / 10`;
   $('remaining').textContent = `${remaining} restant${remaining === 1 ? '' : 's'}`;
-  $('submit').disabled = ended || unstarted; selects.forEach(select => select.disabled = ended || unstarted);
+  $('submit').disabled = ended || unstarted;
+  [...positions, ...colorButtons].forEach(button => button.disabled = ended || unstarted);
+  renderPicker();
   $('restart').textContent = unstarted ? 'Démarrer une partie' : '↻ Nouvelle partie';
   $('empty').hidden = state.history.length > 0;
   $('history').replaceChildren();
@@ -57,7 +93,7 @@ function render() {
 }
 function startGame(options) {
   const state = game.start(options);
-  selects.forEach(select => { select.value = ''; select.dispatchEvent(new Event('change')); });
+  draft.fill(''); activePosition = 0;
   render();
   return state;
 }
@@ -68,10 +104,10 @@ function submitGuess(guess) {
 }
 $('guess-form').addEventListener('submit', event => {
   event.preventDefault();
-  submitGuess(selects.map(select => select.value));
+  submitGuess([...draft]);
 });
 $('restart').addEventListener('click', () => {
-  startGame(); selects[0].focus();
+  startGame(); positions[0].focus();
 });
 if (!testMode) startGame();
 render();

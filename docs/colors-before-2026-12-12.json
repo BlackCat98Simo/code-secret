@@ -1,0 +1,18 @@
+{
+  "browser": "158.0.8127.109",
+  "mode": "Chrome Auto Dark + prefers-color-scheme: dark; 375 px",
+  "samples": {
+    "jaune": [
+      237,
+      204,
+      81
+    ],
+    "orange": [
+      215,
+      132,
+      57
+    ]
+  },
+  "codeVersion": "0.3.0",
+  "observation": "La déformation signalée sur Samsung n’est pas reproduite dans Chrome ; capture conservée pour comparer le sélecteur."
+}

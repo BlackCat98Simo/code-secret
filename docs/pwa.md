@@ -1,5 +1,7 @@
 # Installation et vérification PWA — version 0.3.0
 
+Ce bilan conserve les vérifications initiales de la version 0.3.0. La version courante 0.4.0 ajoute une [palette visuelle et une protection des couleurs](colors-2026-12-12.md). L’auteur rapporte désormais une installation et une utilisation sur Samsung Galaxy ; les couleurs en mode nuit après correction et le mode avion sur ce téléphone restent à confirmer.
+
 [Retour au README](../README.md)
 
 Une PWA est une application web que certains navigateurs peuvent installer avec un nom et une icône. Code secret reste jouable depuis son lien, avec la même API 0.2 et les mêmes règles. Référence du cours : *Atelier 6 du 25 novembre 2026 — API, mobile et PWA*, édition 1.15, pages 11 à 18.
@@ -79,5 +81,5 @@ Le test distant ne modifie pas le service worker publié pour simuler une autre 
 ## À compléter par un essai manuel réel
 
 - Scanner le QR, installer sur un téléphone ou un ordinateur compatible, lancer depuis l’icône, fermer puis rouvrir en mode avion.
-- Noter le modèle réel, le navigateur, la version du jeu, l’affichage depuis l’icône et le résultat observé. Pour l’instant, aucun appareil physique n’a servi à cette preuve.
+- Noter le modèle réel, le navigateur, la version du jeu, l’affichage depuis l’icône et le résultat observé. Les preuves automatisées initiales ci-dessus n’utilisent aucun appareil physique ; l’essai Samsung rapporté ultérieurement est décrit dans le bilan lié en tête de page.
 - Vérifier le lecteur d’écran et, si disponible, l’outil officiel du professeur. Le hors-ligne peut être perdu si le navigateur efface son cache ; il ne sauvegarde pas la partie.

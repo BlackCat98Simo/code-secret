@@ -76,4 +76,8 @@ La version 0.3.0 ajoute l’installation préparée, une icône et un QR personn
 
 ## Non vérifié
 
-Appareil tactile réel, lecteur d’écran, outil officiel de l’enseignant et relecture par un camarade. La présence et le contenu d’AGENTS.md sont contrôlés ; sa découverte et son application dans une nouvelle session restent à vérifier. La vérification en ligne ci-dessus remplace la précédente limite concernant l’URL publiée.
+Les nouveaux essais sur téléphone et le retour du camarade sont rapportés dans le [bilan couleurs et ergonomie](colors-2026-12-12.md). Restent à vérifier : résultat de la correction en mode nuit sur Samsung, lecteur d’écran et outil officiel de l’enseignant. La présence et le contenu d’AGENTS.md sont contrôlés ; sa découverte et son application dans une nouvelle session restent à vérifier. La vérification en ligne ci-dessus remplace la précédente limite concernant l’URL publiée.
+
+## Palette visuelle et couleurs en mode nuit
+
+Version 0.4.0 : [attendus, avant/après, commandes et limites](colors-2026-12-12.md). Les anciens résultats et captures ci-dessus concernent leurs versions historiques.

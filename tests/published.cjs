@@ -1,3 +1,7 @@
+async function pick(page, position, color) {
+  await page.locator('#choices .choice').nth(position).click();
+  await page.locator(`#color-options [data-color="${color}"]`).click();
+}
 // Vérification du véritable site publié, sans modifier le moteur du jeu.
 // Prérequis : Chrome et Playwright ; exécuter depuis la racine du projet.
 const assert = require('node:assert/strict');
@@ -84,12 +88,12 @@ let browser;
     assert.equal(await page.locator('#counter').innerText(), 'Essai 1 / 10');
     await page.locator('#submit').click();
     assert.equal(await page.locator('#history li').count(), 0);
-    for (let i = 0; i < 3; i++) await page.locator('select').nth(i).selectOption(colors[i]);
+    for (let i = 0; i < 3; i++) await pick(page, i, colors[i]);
     await page.locator('#submit').click();
     assert.equal(await page.locator('#counter').innerText(), 'Essai 1 / 10');
     assert.equal(await page.locator('#history li').count(), 0);
     assert.equal(await page.locator('#message.error').count(), 1);
-    await page.locator('select').nth(3).selectOption('jaune');
+    await pick(page, 3, 'jaune');
     await page.locator('#submit').click();
     assert.equal(await page.locator('#history li').count(), 1);
     assert.equal(await page.locator('#remaining').innerText(), '9 restants');
@@ -98,13 +102,12 @@ let browser;
   await check('P03-clavier', 'Nouvelle partie, focus, quatre choix au clavier puis un essai par Entrée', async () => {
     await page.locator('#restart').click();
     assert.equal(await page.locator('#history li').count(), 0);
-    assert.equal(await page.locator('select').first().evaluate(el => el === document.activeElement), true);
-    for (let i = 0; i < 4; i++) {
-      if (i) await page.keyboard.press('Tab');
-      await page.keyboard.press('ArrowDown');
-      assert.equal(await page.locator('select').nth(i).inputValue(), 'rouge');
-    }
-    await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#choices .choice').first().evaluate(el => el === document.activeElement), true);
+    for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+    assert.equal(await page.locator('#color-options button').first().evaluate(el => el === document.activeElement), true);
+    for (let i = 0; i < 4; i++) await page.keyboard.press(i % 2 ? 'Space' : 'Enter');
+    for (let i = 0; i < 6; i++) await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
     assert.equal(await page.locator('#history li').count(), 1);
   });
   await check('P04-mode-test', 'API 0.2, état initial exact et autres paramètres URL conservés', async () => {
@@ -219,7 +222,7 @@ let browser;
   });
   await check('P09-ui-vers-api', 'Choix et validation par les contrôles visibles relus exactement par l’API', async () => {
     await call('startGame', { secret });
-    for (let i = 0; i < 4; i++) await page.locator('select').nth(i).selectOption(secret[i]);
+    for (let i = 0; i < 4; i++) await pick(page, i, secret[i]);
     await page.locator('#submit').click();
     const s = await state(); assert.equal(s.status, 'won'); assert.equal(s.attempts, 1);
     assert.deepEqual(s.lastGuess, secret); assert.match(await page.locator('#message').innerText(), /Bravo/); await coherent(s);
@@ -234,7 +237,7 @@ let browser;
       assert.equal(end.status, ending); assert.equal(end.attempts, 10); assert.equal(end.lastError, null);
       assert.deepEqual(end.lastResult, { wellPlaced: ending === 'won' ? 4 : 0, misplaced: 0 });
       await coherent(end);
-      assert.equal(await page.locator('select:disabled').count(), 4);
+      assert.equal(await page.locator('#choices .choice:disabled').count(), 4);
       assert.match(await page.locator('#message').innerText(), ending === 'won' ? /Bravo/ : /dix essais/);
       for (const guess of [null, reds]) {
         const refused = await call('submitGuess', guess);
@@ -243,7 +246,7 @@ let browser;
       }
       const restart = await call('startGame', { secret });
       assert.deepEqual(restart, { ...initial, status: 'playing' }); await coherent(restart);
-      assert.equal(await page.locator('select').first().inputValue(), '');
+      assert.equal(await page.locator('#choices .choice').first().getAttribute('data-color'), '');
     });
   }
   await check('P11-redemarrage-aleatoire', 'startGame(), undefined, {} et bouton réinitialisent les données et l’écran', async () => {

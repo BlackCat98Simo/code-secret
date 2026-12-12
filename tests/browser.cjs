@@ -1,3 +1,7 @@
+async function pick(page, position, color) {
+  await page.locator('#choices .choice').nth(position).click();
+  await page.locator(`#color-options [data-color="${color}"]`).click();
+}
 // Optional: npm install --no-save playwright, then node tests/browser.cjs.
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
@@ -14,33 +18,34 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     await page.locator('#submit').click();
     assert.match(await page.locator('#message').innerText(), /quatre couleurs/);
     assert.equal(await page.locator('#history li').count(), 0);
-    for (let i = 0; i < 4; i++) await page.locator('select').nth(i).selectOption('rouge');
+    for (let i = 0; i < 4; i++) await pick(page, i, 'rouge');
     await page.locator('#submit').click();
     assert.equal(await page.locator('#history li').count(), 1);
     await page.screenshot({ path: 'tmp/desktop.png', fullPage: true });
     await page.locator('#restart').click();
     assert.equal(await page.locator('#history li').count(), 0);
-    assert.equal(await page.locator('select').first().evaluate(el => el === document.activeElement), true);
+    assert.equal(await page.locator('#choices .choice').first().evaluate(el => el === document.activeElement), true);
     // All 1296 secrets are equally likely: make the random draw deterministic only in this test page.
     await page.evaluate(() => { Math.random = () => 0; });
     await page.locator('#restart').click();
-    for (let i = 0; i < 4; i++) await page.locator('select').nth(i).selectOption('violet');
+    for (let i = 0; i < 4; i++) await pick(page, i, 'violet');
     for (let i = 0; i < 9; i++) await page.locator('#submit').click();
-    for (let i = 0; i < 4; i++) await page.locator('select').nth(i).selectOption('rouge');
+    for (let i = 0; i < 4; i++) await pick(page, i, 'rouge');
     await page.locator('#submit').click();
     assert.match(await page.locator('#message').innerText(), /Bravo/);
     assert.equal(await page.locator('#submit').isDisabled(), true);
     assert.equal(await page.locator('#history li').count(), 10);
     await page.locator('#restart').click();
-    for (let i = 0; i < 4; i++) await page.locator('select').nth(i).selectOption('bleu');
+    for (let i = 0; i < 4; i++) await pick(page, i, 'bleu');
     for (let i = 0; i < 10; i++) await page.locator('#submit').click();
     assert.match(await page.locator('#message').innerText(), /dix essais/);
     assert.equal(await page.locator('#reveal, #secret').count(), 0);
     await page.locator('#restart').click();
-    await page.keyboard.press('ArrowDown');
-    assert.equal(await page.locator('select').first().inputValue(), 'rouge');
-    for (let i = 0; i < 3; i++) { await page.keyboard.press('Tab'); await page.keyboard.press('ArrowDown'); }
-    await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+    for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+    assert.equal(await page.locator('#color-options button').first().evaluate(el => el === document.activeElement), true);
+    for (let i = 0; i < 4; i++) await page.keyboard.press(i % 2 ? 'Space' : 'Enter');
+    for (let i = 0; i < 6; i++) await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
     assert.equal(await page.locator('#history li').count(), 1);
     for (const width of [320, 390, 720]) {
       await page.setViewportSize({ width, height: 844 });
@@ -121,7 +126,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     });
     assert.deepEqual(await page.evaluate(() => codeSecretTest.getState()), state);
     assert.equal(await page.locator('main').innerHTML(), htmlBefore);
-    for (let i = 0; i < 4; i++) await page.locator('select').nth(i).selectOption(secret[i]);
+    for (let i = 0; i < 4; i++) await pick(page, i, secret[i]);
     await page.locator('#submit').click();
     state = await page.evaluate(() => codeSecretTest.getState());
     assert.equal(state.status, 'won'); assert.equal(state.attempts, 2); assert.equal(state.lastError, null);
@@ -141,12 +146,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     for (let i = 0; i < 10; i++) state = await call('submitGuess', Array(4).fill('bleu'));
     assert.equal(state.status, 'lost'); assert.deepEqual(state.lastResult, { wellPlaced: 0, misplaced: 0 });
     assert.match(await page.locator('#message').innerText(), /dix essais/);
-    assert.equal(await page.locator('select:disabled').count(), 4);
+    assert.equal(await page.locator('#choices .choice:disabled').count(), 4);
     assert.equal(await page.locator('#reveal, #secret').count(), 0);
     await page.locator('#restart').click();
     state = await page.evaluate(() => codeSecretTest.getState());
     assert.deepEqual(state, { ...initial, status: 'playing' });
-    assert.equal(await page.locator('select').first().inputValue(), '');
+    assert.equal(await page.locator('#choices .choice').first().getAttribute('data-color'), '');
     assert.equal(await page.locator('#history li').count(), 0);
     await page.reload();
     await page.waitForFunction(() => window.codeSecretTest);

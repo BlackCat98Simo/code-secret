@@ -1,11 +1,15 @@
+async function pick(page, position, color) {
+  await page.locator('#choices .choice').nth(position).click();
+  await page.locator(`#color-options [data-color="${color}"]`).click();
+}
 // Contrôles PWA avec un profil Chrome temporaire, sans installation système.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const report = { startedAt: new Date().toISOString(), codeVersion: '0.3.0', environment: 'Windows / Chrome / Playwright, profil temporaire', checks: [], runtimeErrors: [], limitations: ['Installation réelle depuis une icône non effectuée', 'Aucun smartphone physique utilisé', 'Mise à jour du cache simulée sur serveur local'] };
-let context, server, revision = 'v0.3.0';
+const report = { startedAt: new Date().toISOString(), codeVersion: '0.4.0', environment: 'Windows / Chrome / Playwright, profil temporaire', checks: [], runtimeErrors: [], limitations: ['Installation réelle depuis une icône non effectuée', 'Aucun smartphone physique utilisé', 'Mise à jour du cache simulée sur serveur local'] };
+let context, server, revision = 'v0.4.0';
 async function check(id, expected, run) {
   try { const observed = await run(); report.checks.push({ id, expected, observed: observed || expected, status: 'passed' }); console.log(`PASS ${id}: ${observed || expected}`); }
   catch (e) { report.checks.push({ id, expected, observed: e.message, status: 'failed' }); throw e; }
@@ -23,7 +27,7 @@ async function check(id, expected, run) {
       const file = path.resolve(root, name);
       if (!file.startsWith(root + path.sep) || name.startsWith('.') || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404).end(); return; }
       let body = fs.readFileSync(file);
-      if (name === 'sw.js' || name === 'index.html') body = Buffer.from(body.toString('utf8').replaceAll('v0.3.0', revision));
+      if (name === 'sw.js' || name === 'index.html') body = Buffer.from(body.toString('utf8').replaceAll('v0.4.0', revision));
       res.writeHead(200, { 'Content-Type': types[path.extname(name)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); res.end(body);
     });
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -84,7 +88,7 @@ async function check(id, expected, run) {
     await context.close(); context = await launch(); await context.setOffline(true);
     page = await context.newPage(); page.setDefaultTimeout(20000);
     await page.goto(base);
-    for (let i = 0; i < 4; i++) await page.locator('select').nth(i).selectOption(['rouge', 'bleu', 'vert', 'jaune'][i]);
+    for (let i = 0; i < 4; i++) await pick(page, i, ['rouge', 'bleu', 'vert', 'jaune'][i]);
     await page.locator('#submit').click();
     assert.equal(await page.locator('#history li').count(), 1);
     assert.equal(await page.locator('#remaining').innerText(), '9 restants');
@@ -108,20 +112,20 @@ async function check(id, expected, run) {
   if (server) {
     await check('PWA05-mise-a-jour', 'Nouvelle version en attente, partie préservée avant accord, actualisation et ancien cache supprimé après clic', async () => {
       await page.goto(base);
-      for (let i = 0; i < 4; i++) await page.locator('select').nth(i).selectOption('bleu');
+      for (let i = 0; i < 4; i++) await pick(page, i, 'bleu');
       await page.locator('#submit').click();
       await page.evaluate(() => caches.open('autre-application-a-conserver'));
-      revision = 'v0.3.0-test-update';
+      revision = 'v0.4.0-test-update';
       await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); });
       await page.locator('#update-notice').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#history li').count(), 1);
-      assert.equal(await page.locator('.version').innerText(), 'v0.3.0 · PWA');
+      assert.equal(await page.locator('.version').innerText(), 'v0.4.0 · PWA');
       await Promise.all([page.waitForNavigation(), page.locator('#apply-update').click()]);
       await page.waitForFunction(() => document.querySelector('.version').textContent.includes('test-update'));
       assert.equal(await page.locator('#history li').count(), 0);
       const names = await page.evaluate(() => caches.keys());
-      assert.ok(names.includes('code-secret-shell-v0.3.0-test-update'));
-      assert.ok(!names.includes('code-secret-shell-v0.3.0')); assert.ok(names.includes('autre-application-a-conserver'));
+      assert.ok(names.includes('code-secret-shell-v0.4.0-test-update'));
+      assert.ok(!names.includes('code-secret-shell-v0.4.0')); assert.ok(names.includes('autre-application-a-conserver'));
     });
   }
   await check('PWA06-cache-et-erreurs', 'Cache limité aux fichiers statiques, aucun secret ni URL de test persisté, aucune erreur JS', async () => {
